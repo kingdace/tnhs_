@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Test localStorage News</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 p-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-lg shadow p-6">
+            <h1 class="text-2xl font-bold mb-6">
+                Test localStorage News System
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Add News Form -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-semibold">Add Test News</h2>
+                    <form id="addForm" class="space-y-3">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                                >Title</label
+                            >
+                            <input
+                                type="text"
+                                id="title"
+                                value="Test News Item"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                                >Content</label
+                            >
+                            <textarea
+                                id="content"
+                                rows="3"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                                required
+                            >
+This is a test news item.</textarea
+                            >
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                                >Type</label
+                            >
+                            <select
+                                id="type"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                            >
+                                <option value="news">News</option>
+                                <option value="announcement">
+                                    Announcement
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                                >Author</label
+                            >
+                            <input
+                                type="text"
+                                id="author"
+                                value="Admin"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+                        >
+                            Add to localStorage
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Current Data -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-semibold">
+                        Current localStorage Data
+                    </h2>
+                    <div class="space-y-2">
+                        <button
+                            onclick="viewData()"
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+                        >
+                            View Current Data
+                        </button>
+                        <button
+                            onclick="clearData()"
+                            class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
+                        >
+                            Clear All Data
+                        </button>
+                        <button
+                            onclick="addSampleData()"
+                            class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700"
+                        >
+                            Add Sample Data
+                        </button>
+                    </div>
+                    <div
+                        id="dataDisplay"
+                        class="bg-gray-50 p-4 rounded-lg hidden"
+                    >
+                        <h3 class="font-semibold mb-2">Data:</h3>
+                        <pre
+                            id="dataText"
+                            class="text-sm overflow-auto max-h-64"
+                        ></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <h3 class="font-semibold text-blue-800 mb-2">Instructions:</h3>
+                <ol class="text-blue-700 text-sm space-y-1">
+                    <li>1. Add some test news using the form above</li>
+                    <li>
+                        2. Go to the admin panel:
+                        <a href="/admin/login" class="underline"
+                            >http://127.0.0.1:8000/admin/login</a
+                        >
+                    </li>
+                    <li>3. Login with: admin@admin.com / admin123</li>
+                    <li>4. Navigate to "News & Announcements"</li>
+                    <li>5. Your added items should appear in the list</li>
+                    <li>
+                        6. If they don't appear, click the "Refresh" button in
+                        the admin panel
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <script>
+            document
+                .getElementById("addForm")
+                .addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    const newItem = {
+                        id: Date.now(),
+                        title: document.getElementById("title").value,
+                        content: document.getElementById("content").value,
+                        excerpt: "",
+                        type: document.getElementById("type").value,
+                        category: "general",
+                        priority: "normal",
+                        image_url: null,
+                        author: document.getElementById("author").value,
+                        is_published: true,
+                        featured: false,
+                        published_at: new Date().toISOString(),
+                        expiry_date: null,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    };
+
+                    // Get current data
+                    const stored = localStorage.getItem("newsItems");
+                    let currentData = stored ? JSON.parse(stored) : [];
+
+                    // Add new item to beginning
+                    currentData.unshift(newItem);
+
+                    // Save back to localStorage
+                    localStorage.setItem(
+                        "newsItems",
+                        JSON.stringify(currentData)
+                    );
+
+                    alert(
+                        `Added "${newItem.title}" to localStorage! Total items: ${currentData.length}`
+                    );
+
+                    // Show updated data
+                    viewData();
+                });
+
+            function viewData() {
+                const stored = localStorage.getItem("newsItems");
+                const data = stored ? JSON.parse(stored) : [];
+
+                document
+                    .getElementById("dataDisplay")
+                    .classList.remove("hidden");
+                document.getElementById("dataText").textContent =
+                    JSON.stringify(data, null, 2);
+            }
+
+            function clearData() {
+                if (confirm("Are you sure you want to clear all data?")) {
+                    localStorage.removeItem("newsItems");
+                    alert("All data cleared!");
+                    viewData();
+                }
+            }
+
+            function addSampleData() {
+                const sampleData = [
+                    {
+                        id: 1,
+                        title: "Welcome to TNHS",
+                        content: "Welcome to our school website!",
+                        excerpt: "Welcome message",
+                        type: "news",
+                        category: "general",
+                        priority: "normal",
+                        image_url: null,
+                        author: "Admin",
+                        is_published: true,
+                        featured: true,
+                        published_at: new Date().toISOString(),
+                        expiry_date: null,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    },
+                    {
+                        id: 2,
+                        title: "Important Announcement",
+                        content:
+                            "This is an important announcement for all students.",
+                        excerpt: "Important announcement",
+                        type: "announcement",
+                        category: "urgent",
+                        priority: "high",
+                        image_url: null,
+                        author: "Principal",
+                        is_published: true,
+                        featured: false,
+                        published_at: new Date().toISOString(),
+                        expiry_date: new Date(
+                            Date.now() + 30 * 24 * 60 * 60 * 1000
+                        ).toISOString(),
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    },
+                ];
+
+                localStorage.setItem("newsItems", JSON.stringify(sampleData));
+                alert("Sample data added!");
+                viewData();
+            }
+
+            // Show current data on page load
+            viewData();
+        </script>
+    </body>
+</html>

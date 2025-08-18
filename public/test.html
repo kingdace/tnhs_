@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TNHS Test Page</title>
+
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Mock API -->
+        <script src="/api-mock.js"></script>
+    </head>
+    <body class="bg-gray-100">
+        <div class="container mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold text-center mb-8">TNHS Test Page</h1>
+
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">API Test</h2>
+                <button
+                    id="testApi"
+                    class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                >
+                    Test Mock API
+                </button>
+                <div id="apiResult" class="mt-4 p-4 bg-gray-100 rounded hidden">
+                    <pre id="apiOutput" class="text-sm"></pre>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">News Management Test</h2>
+                <div id="newsList" class="space-y-4">
+                    <p class="text-gray-500">
+                        Click "Load News" to test the news functionality
+                    </p>
+                </div>
+                <button
+                    id="loadNews"
+                    class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mt-4"
+                >
+                    Load News
+                </button>
+                <button
+                    id="addNews"
+                    class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 mt-4 ml-2"
+                >
+                    Add Sample News
+                </button>
+            </div>
+        </div>
+
+        <script>
+            // Test the mock API
+            document
+                .getElementById("testApi")
+                .addEventListener("click", async () => {
+                    const resultDiv = document.getElementById("apiResult");
+                    const outputDiv = document.getElementById("apiOutput");
+
+                    try {
+                        const news = await window.mockAPI.getNews();
+                        outputDiv.textContent = JSON.stringify(news, null, 2);
+                        resultDiv.classList.remove("hidden");
+                    } catch (error) {
+                        outputDiv.textContent = "Error: " + error.message;
+                        resultDiv.classList.remove("hidden");
+                    }
+                });
+
+            // Load and display news
+            document
+                .getElementById("loadNews")
+                .addEventListener("click", async () => {
+                    const newsListDiv = document.getElementById("newsList");
+
+                    try {
+                        const news = await window.mockAPI.getNews();
+
+                        if (news.length === 0) {
+                            newsListDiv.innerHTML =
+                                '<p class="text-gray-500">No news items found</p>';
+                            return;
+                        }
+
+                        const newsHtml = news
+                            .map(
+                                (item) => `
+                    <div class="border rounded-lg p-4">
+                        <h3 class="font-semibold text-lg">${item.title}</h3>
+                        <p class="text-gray-600 mt-2">${
+                            item.excerpt || item.content.substring(0, 100)
+                        }...</p>
+                        <div class="flex gap-2 mt-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">${
+                                item.type
+                            }</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">${
+                                item.category
+                            }</span>
+                            ${
+                                item.featured
+                                    ? '<span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">Featured</span>'
+                                    : ""
+                            }
+                        </div>
+                    </div>
+                `
+                            )
+                            .join("");
+
+                        newsListDiv.innerHTML = newsHtml;
+                    } catch (error) {
+                        newsListDiv.innerHTML =
+                            '<p class="text-red-500">Error loading news: ' +
+                            error.message +
+                            "</p>";
+                    }
+                });
+
+            // Add sample news
+            document
+                .getElementById("addNews")
+                .addEventListener("click", async () => {
+                    try {
+                        const sampleNews = {
+                            title: "Sample News Article " + Date.now(),
+                            content:
+                                "This is a sample news article created for testing purposes.",
+                            excerpt: "Sample excerpt for testing",
+                            type: "news",
+                            category: "general",
+                            priority: "normal",
+                            author: "Test User",
+                            is_published: true,
+                            featured: false,
+                        };
+
+                        const result = await window.mockAPI.createNews(
+                            sampleNews
+                        );
+                        alert(result.message);
+
+                        // Reload the news list
+                        document.getElementById("loadNews").click();
+                    } catch (error) {
+                        alert("Error adding news: " + error.message);
+                    }
+                });
+        </script>
+    </body>
+</html>

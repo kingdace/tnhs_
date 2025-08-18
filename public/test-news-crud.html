@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>News CRUD Test - TNHS Admin Panel</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #e5e7eb;
+            }
+            .test-section {
+                margin-bottom: 40px;
+                padding: 20px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                background-color: #fafafa;
+            }
+            .test-section h3 {
+                color: #374151;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #d1d5db;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+                color: #374151;
+            }
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #d1d5db;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+            textarea {
+                height: 100px;
+                resize: vertical;
+            }
+            button {
+                background-color: #3b82f6;
+                color: white;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+            button:hover {
+                background-color: #2563eb;
+            }
+            button.delete {
+                background-color: #ef4444;
+            }
+            button.delete:hover {
+                background-color: #dc2626;
+            }
+            button.edit {
+                background-color: #f59e0b;
+            }
+            button.edit:hover {
+                background-color: #d97706;
+            }
+            .news-item {
+                background: white;
+                padding: 15px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border: 1px solid #e5e7eb;
+            }
+            .news-item h4 {
+                margin: 0 0 10px 0;
+                color: #1f2937;
+            }
+            .news-item p {
+                margin: 5px 0;
+                color: #6b7280;
+            }
+            .news-item .actions {
+                margin-top: 10px;
+            }
+            .status {
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .status.success {
+                background-color: #d1fae5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+            .status.error {
+                background-color: #fee2e2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
+            .status.info {
+                background-color: #dbeafe;
+                color: #1e40af;
+                border: 1px solid #bfdbfe;
+            }
+            .tabs {
+                display: flex;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .tab {
+                padding: 10px 20px;
+                cursor: pointer;
+                border-bottom: 2px solid transparent;
+            }
+            .tab.active {
+                border-bottom-color: #3b82f6;
+                color: #3b82f6;
+                font-weight: bold;
+            }
+            .tab-content {
+                display: none;
+            }
+            .tab-content.active {
+                display: block;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>📰 News & Announcements CRUD Test</h1>
+                <p>
+                    Test all Create, Read, Update, Delete operations for news
+                    and announcements
+                </p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('create')">
+                    ➕ Create News
+                </div>
+                <div class="tab" onclick="showTab('list')">
+                    📋 List All News
+                </div>
+                <div class="tab" onclick="showTab('public')">
+                    🌐 Public News
+                </div>
+                <div class="tab" onclick="showTab('test')">🧪 Test Results</div>
+            </div>
+
+            <!-- Create News Tab -->
+            <div id="create" class="tab-content active">
+                <div class="test-section">
+                    <h3>Create New News/Announcement</h3>
+                    <form id="createForm">
+                        <div class="form-group">
+                            <label for="title">Title:</label>
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                required
+                                placeholder="Enter news title"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Content:</label>
+                            <textarea
+                                id="content"
+                                name="content"
+                                required
+                                placeholder="Enter news content"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="excerpt">Excerpt (Optional):</label>
+                            <textarea
+                                id="excerpt"
+                                name="excerpt"
+                                placeholder="Enter brief excerpt"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type:</label>
+                            <select id="type" name="type" required>
+                                <option value="news">News</option>
+                                <option value="announcement">
+                                    Announcement
+                                </option>
+                                <option value="latest_news">Latest News</option>
+                                <option value="upcoming_news">
+                                    Upcoming News
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" name="category">
+                                <option value="general">General</option>
+                                <option value="academic">Academic</option>
+                                <option value="sports">Sports</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="community">Community</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority:</label>
+                            <select id="priority" name="priority">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="author">Author:</label>
+                            <input
+                                type="text"
+                                id="author"
+                                name="author"
+                                placeholder="Enter author name"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="is_published"
+                                    name="is_published"
+                                    checked
+                                />
+                                Publish immediately
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="featured"
+                                    name="featured"
+                                />
+                                Mark as featured
+                            </label>
+                        </div>
+                        <button type="submit">Create News</button>
+                    </form>
+                    <div id="createStatus"></div>
+                </div>
+            </div>
+
+            <!-- List News Tab -->
+            <div id="list" class="tab-content">
+                <div class="test-section">
+                    <h3>All News & Announcements</h3>
+                    <button onclick="loadAllNews()">🔄 Refresh List</button>
+                    <div id="newsList"></div>
+                </div>
+            </div>
+
+            <!-- Public News Tab -->
+            <div id="public" class="tab-content">
+                <div class="test-section">
+                    <h3>Public News (Published Only)</h3>
+                    <button onclick="loadPublicNews()">
+                        🔄 Refresh Public News
+                    </button>
+                    <div id="publicNewsList"></div>
+                </div>
+            </div>
+
+            <!-- Test Results Tab -->
+            <div id="test" class="tab-content">
+                <div class="test-section">
+                    <h3>Test Results & Status</h3>
+                    <button onclick="runAllTests()">🧪 Run All Tests</button>
+                    <div id="testResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let allNews = [];
+            let publicNews = [];
+
+            // Tab functionality
+            function showTab(tabName) {
+                // Hide all tab contents
+                document.querySelectorAll(".tab-content").forEach((content) => {
+                    content.classList.remove("active");
+                });
+                document.querySelectorAll(".tab").forEach((tab) => {
+                    tab.classList.remove("active");
+                });
+
+                // Show selected tab
+                document.getElementById(tabName).classList.add("active");
+                event.target.classList.add("active");
+
+                // Load data for specific tabs
+                if (tabName === "list") {
+                    loadAllNews();
+                } else if (tabName === "public") {
+                    loadPublicNews();
+                }
+            }
+
+            // Create News
+            document
+                .getElementById("createForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const statusDiv = document.getElementById("createStatus");
+
+                    const formData = new FormData(e.target);
+                    const data = {
+                        title: formData.get("title"),
+                        content: formData.get("content"),
+                        excerpt: formData.get("excerpt"),
+                        type: formData.get("type"),
+                        category: formData.get("category"),
+                        priority: formData.get("priority"),
+                        author: formData.get("author"),
+                        is_published: formData.get("is_published") === "on",
+                        featured: formData.get("featured") === "on",
+                    };
+
+                    try {
+                        const response = await fetch("/api/admin/news", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify(data),
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            statusDiv.innerHTML = `<div class="status success">✅ News created successfully! ID: ${
+                                result.news?.id || "N/A"
+                            }</div>`;
+                            e.target.reset();
+                            loadAllNews(); // Refresh the list
+                        } else {
+                            statusDiv.innerHTML = `<div class="status error">❌ Error: ${
+                                result.message || "Unknown error"
+                            }</div>`;
+                        }
+                    } catch (error) {
+                        statusDiv.innerHTML = `<div class="status error">❌ Network error: ${error.message}</div>`;
+                    }
+                });
+
+            // Load all news
+            async function loadAllNews() {
+                const newsListDiv = document.getElementById("newsList");
+                newsListDiv.innerHTML =
+                    '<div class="status info">Loading...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    allNews = data;
+                    displayNewsList(data, newsListDiv, true);
+                } catch (error) {
+                    newsListDiv.innerHTML = `<div class="status error">❌ Error loading news: ${error.message}</div>`;
+                }
+            }
+
+            // Load public news
+            async function loadPublicNews() {
+                const publicNewsListDiv =
+                    document.getElementById("publicNewsList");
+                publicNewsListDiv.innerHTML =
+                    '<div class="status info">Loading...</div>';
+
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    publicNews = data;
+                    displayNewsList(data, publicNewsListDiv, false);
+                } catch (error) {
+                    publicNewsListDiv.innerHTML = `<div class="status error">❌ Error loading public news: ${error.message}</div>`;
+                }
+            }
+
+            // Display news list
+            function displayNewsList(news, container, showActions = false) {
+                if (news.length === 0) {
+                    container.innerHTML =
+                        '<div class="status info">No news found.</div>';
+                    return;
+                }
+
+                container.innerHTML = news
+                    .map(
+                        (item) => `
+                <div class="news-item">
+                    <h4>${item.title}</h4>
+                    <p><strong>Type:</strong> ${item.type}</p>
+                    <p><strong>Category:</strong> ${item.category || "N/A"}</p>
+                    <p><strong>Priority:</strong> ${
+                        item.priority || "Normal"
+                    }</p>
+                    <p><strong>Published:</strong> ${
+                        item.is_published ? "Yes" : "No"
+                    }</p>
+                    <p><strong>Featured:</strong> ${
+                        item.featured ? "Yes" : "No"
+                    }</p>
+                    <p><strong>Author:</strong> ${item.author || "N/A"}</p>
+                    <p><strong>Created:</strong> ${new Date(
+                        item.created_at
+                    ).toLocaleString()}</p>
+                    <p><strong>Content:</strong> ${item.content.substring(
+                        0,
+                        100
+                    )}${item.content.length > 100 ? "..." : ""}</p>
+                    ${
+                        showActions
+                            ? `
+                        <div class="actions">
+                            <button class="edit" onclick="editNews(${item.id})">✏️ Edit</button>
+                            <button class="delete" onclick="deleteNews(${item.id})">🗑️ Delete</button>
+                        </div>
+                    `
+                            : ""
+                    }
+                </div>
+            `
+                    )
+                    .join("");
+            }
+
+            // Edit news
+            async function editNews(id) {
+                const newsItem = allNews.find((item) => item.id === id);
+                if (!newsItem) {
+                    alert("News item not found!");
+                    return;
+                }
+
+                // Populate form with existing data
+                document.getElementById("title").value = newsItem.title;
+                document.getElementById("content").value = newsItem.content;
+                document.getElementById("excerpt").value =
+                    newsItem.excerpt || "";
+                document.getElementById("type").value = newsItem.type;
+                document.getElementById("category").value =
+                    newsItem.category || "general";
+                document.getElementById("priority").value =
+                    newsItem.priority || "normal";
+                document.getElementById("author").value = newsItem.author || "";
+                document.getElementById("is_published").checked =
+                    newsItem.is_published;
+                document.getElementById("featured").checked = newsItem.featured;
+
+                // Change form to update mode
+                const form = document.getElementById("createForm");
+                form.dataset.editId = id;
+                form.querySelector('button[type="submit"]').textContent =
+                    "Update News";
+
+                // Switch to create tab
+                showTab("create");
+            }
+
+            // Delete news
+            async function deleteNews(id) {
+                if (
+                    !confirm("Are you sure you want to delete this news item?")
+                ) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/admin/news/${id}`, {
+                        method: "DELETE",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                    });
+
+                    if (response.ok) {
+                        alert("News deleted successfully!");
+                        loadAllNews();
+                    } else {
+                        const result = await response.json();
+                        alert(`Error: ${result.message || "Unknown error"}`);
+                    }
+                } catch (error) {
+                    alert(`Network error: ${error.message}`);
+                }
+            }
+
+            // Run all tests
+            async function runAllTests() {
+                const resultsDiv = document.getElementById("testResults");
+                resultsDiv.innerHTML =
+                    '<div class="status info">Running tests...</div>';
+
+                const tests = [];
+
+                // Test 1: Check if admin news API is accessible
+                try {
+                    const response = await fetch("/api/admin/news");
+                    tests.push({
+                        name: "Admin News API Access",
+                        status: response.ok ? "PASS" : "FAIL",
+                        message: response.ok
+                            ? "Admin news API is accessible"
+                            : "Admin news API returned error",
+                    });
+                } catch (error) {
+                    tests.push({
+                        name: "Admin News API Access",
+                        status: "FAIL",
+                        message: `Network error: ${error.message}`,
+                    });
+                }
+
+                // Test 2: Check if public news API is accessible
+                try {
+                    const response = await fetch("/api/news");
+                    tests.push({
+                        name: "Public News API Access",
+                        status: response.ok ? "PASS" : "FAIL",
+                        message: response.ok
+                            ? "Public news API is accessible"
+                            : "Public news API returned error",
+                    });
+                } catch (error) {
+                    tests.push({
+                        name: "Public News API Access",
+                        status: "FAIL",
+                        message: `Network error: ${error.message}`,
+                    });
+                }
+
+                // Test 3: Test news creation
+                try {
+                    const testData = {
+                        title: "Test News Item",
+                        content:
+                            "This is a test news item for testing purposes.",
+                        type: "news",
+                        category: "general",
+                        priority: "normal",
+                        author: "Test Admin",
+                        is_published: true,
+                        featured: false,
+                    };
+
+                    const response = await fetch("/api/admin/news", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    const result = await response.json();
+                    tests.push({
+                        name: "News Creation",
+                        status: response.ok ? "PASS" : "FAIL",
+                        message: response.ok
+                            ? "News created successfully"
+                            : `Error: ${result.message || "Unknown error"}`,
+                    });
+                } catch (error) {
+                    tests.push({
+                        name: "News Creation",
+                        status: "FAIL",
+                        message: `Network error: ${error.message}`,
+                    });
+                }
+
+                // Display results
+                const passedTests = tests.filter(
+                    (test) => test.status === "PASS"
+                ).length;
+                const totalTests = tests.length;
+
+                resultsDiv.innerHTML = `
+                <div class="status ${
+                    passedTests === totalTests ? "success" : "error"
+                }">
+                    Test Results: ${passedTests}/${totalTests} tests passed
+                </div>
+                ${tests
+                    .map(
+                        (test) => `
+                    <div class="news-item">
+                        <h4>${test.name}</h4>
+                        <p><strong>Status:</strong> <span style="color: ${
+                            test.status === "PASS" ? "green" : "red"
+                        }">${test.status}</span></p>
+                        <p><strong>Message:</strong> ${test.message}</p>
+                    </div>
+                `
+                    )
+                    .join("")}
+            `;
+            }
+
+            // Load initial data
+            window.onload = function () {
+                loadAllNews();
+                loadPublicNews();
+            };
+        </script>
+    </body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Initialize Sample News Data</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 p-8">
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow p-6">
+            <h1 class="text-2xl font-bold mb-6">Initialize Sample News Data</h1>
+
+            <div class="space-y-4">
+                <button
+                    onclick="initializeSampleData()"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+                >
+                    Add Sample News Items
+                </button>
+
+                <button
+                    onclick="clearAllData()"
+                    class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700"
+                >
+                    Clear All Data
+                </button>
+
+                <button
+                    onclick="viewCurrentData()"
+                    class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700"
+                >
+                    View Current Data
+                </button>
+            </div>
+
+            <div id="result" class="mt-6 p-4 bg-gray-50 rounded-lg hidden">
+                <h3 class="font-semibold mb-2">Result:</h3>
+                <pre
+                    id="resultText"
+                    class="text-sm overflow-auto max-h-96"
+                ></pre>
+            </div>
+        </div>
+
+        <script>
+            function initializeSampleData() {
+                const sampleNews = [
+                    {
+                        id: 1,
+                        title: "Welcome to Taft National High School",
+                        content:
+                            "Welcome to our school website! We are committed to providing quality education to our students.",
+                        excerpt: "Welcome message from TNHS",
+                        type: "news",
+                        category: "general",
+                        priority: "normal",
+                        image_url: null,
+                        author: "Admin",
+                        is_published: true,
+                        featured: true,
+                        published_at: new Date().toISOString(),
+                        expiry_date: null,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    },
+                    {
+                        id: 2,
+                        title: "Important Announcement: School Opening",
+                        content:
+                            "School will open on September 1st. All students are required to attend orientation.",
+                        excerpt: "School opening announcement",
+                        type: "announcement",
+                        category: "urgent",
+                        priority: "high",
+                        image_url: null,
+                        author: "Principal",
+                        is_published: true,
+                        featured: false,
+                        published_at: new Date().toISOString(),
+                        expiry_date: new Date(
+                            Date.now() + 30 * 24 * 60 * 60 * 1000
+                        ).toISOString(),
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    },
+                    {
+                        id: 3,
+                        title: "Academic Excellence Awards",
+                        content:
+                            "Congratulations to all students who received academic excellence awards this year!",
+                        excerpt: "Academic awards ceremony",
+                        type: "news",
+                        category: "academic",
+                        priority: "normal",
+                        image_url: null,
+                        author: "Academic Department",
+                        is_published: true,
+                        featured: true,
+                        published_at: new Date().toISOString(),
+                        expiry_date: null,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                    },
+                ];
+
+                localStorage.setItem("newsItems", JSON.stringify(sampleNews));
+
+                document.getElementById("result").classList.remove("hidden");
+                document.getElementById("resultText").textContent =
+                    "Sample data initialized successfully!\n\n" +
+                    JSON.stringify(sampleNews, null, 2);
+
+                alert(
+                    "Sample news data has been added! You can now go to the admin panel to see the items."
+                );
+            }
+
+            function clearAllData() {
+                localStorage.removeItem("newsItems");
+                localStorage.removeItem("newsDraft");
+
+                document.getElementById("result").classList.remove("hidden");
+                document.getElementById("resultText").textContent =
+                    "All data cleared successfully!";
+
+                alert("All data has been cleared!");
+            }
+
+            function viewCurrentData() {
+                const newsItems = localStorage.getItem("newsItems");
+                const draft = localStorage.getItem("newsDraft");
+
+                let result = "Current localStorage data:\n\n";
+                result += "News Items:\n";
+                result += newsItems
+                    ? JSON.stringify(JSON.parse(newsItems), null, 2)
+                    : "No news items found";
+                result += "\n\nDraft:\n";
+                result += draft
+                    ? JSON.stringify(JSON.parse(draft), null, 2)
+                    : "No draft found";
+
+                document.getElementById("result").classList.remove("hidden");
+                document.getElementById("resultText").textContent = result;
+            }
+        </script>
+    </body>
+</html>

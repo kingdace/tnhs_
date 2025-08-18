@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Announcement Flow Test - TNHS</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #e5e7eb;
+            }
+            .test-section {
+                margin-bottom: 40px;
+                padding: 20px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                background-color: #fafafa;
+            }
+            .test-section h3 {
+                color: #374151;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #d1d5db;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+                color: #374151;
+            }
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #d1d5db;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+            textarea {
+                height: 100px;
+                resize: vertical;
+            }
+            button {
+                background-color: #3b82f6;
+                color: white;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+            button:hover {
+                background-color: #2563eb;
+            }
+            .announcement-item {
+                background: white;
+                padding: 15px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border: 1px solid #e5e7eb;
+            }
+            .announcement-item h4 {
+                margin: 0 0 10px 0;
+                color: #1f2937;
+            }
+            .announcement-item p {
+                margin: 5px 0;
+                color: #6b7280;
+            }
+            .status {
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .status.success {
+                background-color: #d1fae5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+            .status.error {
+                background-color: #fee2e2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
+            .status.info {
+                background-color: #dbeafe;
+                color: #1e40af;
+                border: 1px solid #bfdbfe;
+            }
+            .priority-high {
+                border-left: 4px solid #ef4444;
+            }
+            .priority-medium {
+                border-left: 4px solid #f59e0b;
+            }
+            .priority-normal {
+                border-left: 4px solid #3b82f6;
+            }
+            .tabs {
+                display: flex;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .tab {
+                padding: 10px 20px;
+                cursor: pointer;
+                border-bottom: 2px solid transparent;
+            }
+            .tab.active {
+                border-bottom-color: #3b82f6;
+                color: #3b82f6;
+                font-weight: bold;
+            }
+            .tab-content {
+                display: none;
+            }
+            .tab-content.active {
+                display: block;
+            }
+            .priority-badge {
+                display: inline-block;
+                padding: 2px 8px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: bold;
+                margin-left: 10px;
+            }
+            .priority-high-badge {
+                background-color: #ef4444;
+                color: white;
+            }
+            .priority-medium-badge {
+                background-color: #f59e0b;
+                color: white;
+            }
+            .priority-normal-badge {
+                background-color: #3b82f6;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>📢 Announcement Flow Test</h1>
+                <p>
+                    Test that announcements added in admin panel appear on
+                    homepage immediately
+                </p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('create')">
+                    ➕ Create Announcement
+                </div>
+                <div class="tab" onclick="showTab('admin')">
+                    📋 Admin Panel View
+                </div>
+                <div class="tab" onclick="showTab('public')">
+                    🌐 Public Homepage View
+                </div>
+                <div class="tab" onclick="showTab('test')">🧪 Test Results</div>
+            </div>
+
+            <!-- Create Announcement Tab -->
+            <div id="create" class="tab-content active">
+                <div class="test-section">
+                    <h3>Create Test Announcement</h3>
+                    <form id="createForm">
+                        <div class="form-group">
+                            <label for="title">Title:</label>
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                required
+                                placeholder="Enter announcement title"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Content:</label>
+                            <textarea
+                                id="content"
+                                name="content"
+                                required
+                                placeholder="Enter announcement content"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="excerpt">Excerpt (Optional):</label>
+                            <textarea
+                                id="excerpt"
+                                name="excerpt"
+                                placeholder="Enter brief excerpt"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type:</label>
+                            <select id="type" name="type" required>
+                                <option value="announcement">
+                                    📢 Announcement
+                                </option>
+                                <option value="news">📰 News</option>
+                                <option value="latest_news">
+                                    🆕 Latest News
+                                </option>
+                                <option value="upcoming_news">
+                                    ⏰ Upcoming News
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" name="category">
+                                <option value="urgent">🚨 Urgent</option>
+                                <option value="academic">📚 Academic</option>
+                                <option value="sports">⚽ Sports</option>
+                                <option value="cultural">🎭 Cultural</option>
+                                <option value="community">🏘️ Community</option>
+                                <option value="general">📋 General</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority:</label>
+                            <select id="priority" name="priority">
+                                <option value="urgent">🚨 Urgent</option>
+                                <option value="high">⚠️ High</option>
+                                <option value="normal">📋 Normal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="author">Author:</label>
+                            <input
+                                type="text"
+                                id="author"
+                                name="author"
+                                placeholder="Enter author name"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="is_published"
+                                    name="is_published"
+                                    checked
+                                />
+                                Publish immediately (appears on homepage)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="featured"
+                                    name="featured"
+                                />
+                                Mark as featured (highlighted on homepage)
+                            </label>
+                        </div>
+                        <button type="submit">Create Announcement</button>
+                    </form>
+                    <div id="createStatus"></div>
+                </div>
+            </div>
+
+            <!-- Admin Panel View Tab -->
+            <div id="admin" class="tab-content">
+                <div class="test-section">
+                    <h3>Admin Panel View (All News & Announcements)</h3>
+                    <button onclick="loadAdminNews()">
+                        🔄 Refresh Admin View
+                    </button>
+                    <div id="adminNewsList"></div>
+                </div>
+            </div>
+
+            <!-- Public Homepage View Tab -->
+            <div id="public" class="tab-content">
+                <div class="test-section">
+                    <h3>Public Homepage View (Published Only)</h3>
+                    <button onclick="loadPublicNews()">
+                        🔄 Refresh Public View
+                    </button>
+                    <div id="publicNewsList"></div>
+                </div>
+            </div>
+
+            <!-- Test Results Tab -->
+            <div id="test" class="tab-content">
+                <div class="test-section">
+                    <h3>Test Results & Verification</h3>
+                    <button onclick="runFlowTest()">🧪 Run Flow Test</button>
+                    <div id="testResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let adminNews = [];
+            let publicNews = [];
+
+            // Tab functionality
+            function showTab(tabName) {
+                // Hide all tab contents
+                document.querySelectorAll(".tab-content").forEach((content) => {
+                    content.classList.remove("active");
+                });
+                document.querySelectorAll(".tab").forEach((tab) => {
+                    tab.classList.remove("active");
+                });
+
+                // Show selected tab
+                document.getElementById(tabName).classList.add("active");
+                event.target.classList.add("active");
+
+                // Load data for specific tabs
+                if (tabName === "admin") {
+                    loadAdminNews();
+                } else if (tabName === "public") {
+                    loadPublicNews();
+                }
+            }
+
+            // Create Announcement
+            document
+                .getElementById("createForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const statusDiv = document.getElementById("createStatus");
+
+                    const formData = new FormData(e.target);
+                    const data = {
+                        title: formData.get("title"),
+                        content: formData.get("content"),
+                        excerpt: formData.get("excerpt"),
+                        type: formData.get("type"),
+                        category: formData.get("category"),
+                        priority: formData.get("priority"),
+                        author: formData.get("author"),
+                        is_published: formData.get("is_published") === "on",
+                        featured: formData.get("featured") === "on",
+                    };
+
+                    try {
+                        const response = await fetch("/api/admin/news", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify(data),
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            statusDiv.innerHTML = `<div class="status success">✅ Announcement created successfully! ID: ${
+                                result.news?.id || "N/A"
+                            }</div>`;
+                            e.target.reset();
+
+                            // Auto-refresh both views
+                            setTimeout(() => {
+                                loadAdminNews();
+                                loadPublicNews();
+                            }, 1000);
+                        } else {
+                            statusDiv.innerHTML = `<div class="status error">❌ Error: ${
+                                result.message || "Unknown error"
+                            }</div>`;
+                        }
+                    } catch (error) {
+                        statusDiv.innerHTML = `<div class="status error">❌ Network error: ${error.message}</div>`;
+                    }
+                });
+
+            // Load admin news
+            async function loadAdminNews() {
+                const newsListDiv = document.getElementById("adminNewsList");
+                newsListDiv.innerHTML =
+                    '<div class="status info">Loading admin news...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    adminNews = data;
+                    displayAdminNewsList(data, newsListDiv);
+                } catch (error) {
+                    newsListDiv.innerHTML = `<div class="status error">❌ Error loading admin news: ${error.message}</div>`;
+                }
+            }
+
+            // Load public news
+            async function loadPublicNews() {
+                const publicNewsListDiv =
+                    document.getElementById("publicNewsList");
+                publicNewsListDiv.innerHTML =
+                    '<div class="status info">Loading public news...</div>';
+
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    publicNews = data;
+                    displayPublicNewsList(data, publicNewsListDiv);
+                } catch (error) {
+                    publicNewsListDiv.innerHTML = `<div class="status error">❌ Error loading public news: ${error.message}</div>`;
+                }
+            }
+
+            // Display admin news list
+            function displayAdminNewsList(news, container) {
+                if (news.length === 0) {
+                    container.innerHTML =
+                        '<div class="status info">No news found in admin panel.</div>';
+                    return;
+                }
+
+                container.innerHTML = news
+                    .map(
+                        (item) => `
+                <div class="announcement-item ${getPriorityClass(
+                    item.priority
+                )}">
+                    <h4>${item.title} ${getPriorityBadge(item.priority)}</h4>
+                    <p><strong>Type:</strong> ${item.type}</p>
+                    <p><strong>Category:</strong> ${item.category || "N/A"}</p>
+                    <p><strong>Priority:</strong> ${
+                        item.priority || "Normal"
+                    }</p>
+                    <p><strong>Published:</strong> ${
+                        item.is_published ? "✅ Yes" : "❌ No"
+                    }</p>
+                    <p><strong>Featured:</strong> ${
+                        item.featured ? "⭐ Yes" : "No"
+                    }</p>
+                    <p><strong>Author:</strong> ${item.author || "N/A"}</p>
+                    <p><strong>Created:</strong> ${new Date(
+                        item.created_at
+                    ).toLocaleString()}</p>
+                    <p><strong>Content:</strong> ${item.content.substring(
+                        0,
+                        100
+                    )}${item.content.length > 100 ? "..." : ""}</p>
+                </div>
+            `
+                    )
+                    .join("");
+            }
+
+            // Display public news list
+            function displayPublicNewsList(news, container) {
+                if (news.length === 0) {
+                    container.innerHTML =
+                        '<div class="status info">No published news found on homepage.</div>';
+                    return;
+                }
+
+                container.innerHTML = news
+                    .map(
+                        (item) => `
+                <div class="announcement-item ${getPriorityClass(
+                    item.priority
+                )}">
+                    <h4>${item.title} ${getPriorityBadge(item.priority)}</h4>
+                    <p><strong>Type:</strong> ${item.type}</p>
+                    <p><strong>Category:</strong> ${item.category || "N/A"}</p>
+                    <p><strong>Priority:</strong> ${
+                        item.priority || "Normal"
+                    }</p>
+                    <p><strong>Featured:</strong> ${
+                        item.featured ? "⭐ Yes" : "No"
+                    }</p>
+                    <p><strong>Author:</strong> ${item.author || "N/A"}</p>
+                    <p><strong>Published:</strong> ${new Date(
+                        item.created_at
+                    ).toLocaleString()}</p>
+                    <p><strong>Content:</strong> ${item.content.substring(
+                        0,
+                        100
+                    )}${item.content.length > 100 ? "..." : ""}</p>
+                </div>
+            `
+                    )
+                    .join("");
+            }
+
+            // Get priority class
+            function getPriorityClass(priority) {
+                switch (priority) {
+                    case "urgent":
+                    case "high":
+                        return "priority-high";
+                    case "medium":
+                        return "priority-medium";
+                    default:
+                        return "priority-normal";
+                }
+            }
+
+            // Get priority badge
+            function getPriorityBadge(priority) {
+                switch (priority) {
+                    case "urgent":
+                        return '<span class="priority-badge priority-high-badge">URGENT</span>';
+                    case "high":
+                        return '<span class="priority-badge priority-high-badge">HIGH</span>';
+                    case "medium":
+                        return '<span class="priority-badge priority-medium-badge">MEDIUM</span>';
+                    default:
+                        return '<span class="priority-badge priority-normal-badge">NORMAL</span>';
+                }
+            }
+
+            // Run flow test
+            async function runFlowTest() {
+                const resultsDiv = document.getElementById("testResults");
+                resultsDiv.innerHTML =
+                    '<div class="status info">Running flow test...</div>';
+
+                const tests = [];
+
+                // Test 1: Check if admin API is accessible
+                try {
+                    const response = await fetch("/api/admin/news");
+                    tests.push({
+                        name: "Admin API Access",
+                        status: response.ok ? "PASS" : "FAIL",
+                        message: response.ok
+                            ? "Admin API is accessible"
+                            : "Admin API returned error",
+                    });
+                } catch (error) {
+                    tests.push({
+                        name: "Admin API Access",
+                        status: "FAIL",
+                        message: `Network error: ${error.message}`,
+                    });
+                }
+
+                // Test 2: Check if public API is accessible
+                try {
+                    const response = await fetch("/api/news");
+                    tests.push({
+                        name: "Public API Access",
+                        status: response.ok ? "PASS" : "FAIL",
+                        message: response.ok
+                            ? "Public API is accessible"
+                            : "Public API returned error",
+                    });
+                } catch (error) {
+                    tests.push({
+                        name: "Public API Access",
+                        status: "FAIL",
+                        message: `Network error: ${error.message}`,
+                    });
+                }
+
+                // Test 3: Check if announcements flow works
+                try {
+                    const adminResponse = await fetch("/api/admin/news");
+                    const publicResponse = await fetch("/api/news");
+
+                    if (adminResponse.ok && publicResponse.ok) {
+                        const adminData = await adminResponse.json();
+                        const publicData = await publicResponse.json();
+
+                        const adminAnnouncements = adminData.filter(
+                            (item) =>
+                                item.type === "announcement" &&
+                                item.is_published
+                        );
+                        const publicAnnouncements = publicData.filter(
+                            (item) => item.type === "announcement"
+                        );
+
+                        tests.push({
+                            name: "Announcement Flow",
+                            status:
+                                adminAnnouncements.length ===
+                                publicAnnouncements.length
+                                    ? "PASS"
+                                    : "FAIL",
+                            message: `Admin: ${adminAnnouncements.length} published announcements, Public: ${publicAnnouncements.length} announcements`,
+                        });
+                    } else {
+                        tests.push({
+                            name: "Announcement Flow",
+                            status: "FAIL",
+                            message: "Could not fetch data for comparison",
+                        });
+                    }
+                } catch (error) {
+                    tests.push({
+                        name: "Announcement Flow",
+                        status: "FAIL",
+                        message: `Error: ${error.message}`,
+                    });
+                }
+
+                // Display results
+                const passedTests = tests.filter(
+                    (test) => test.status === "PASS"
+                ).length;
+                const totalTests = tests.length;
+
+                resultsDiv.innerHTML = `
+                <div class="status ${
+                    passedTests === totalTests ? "success" : "error"
+                }">
+                    Flow Test Results: ${passedTests}/${totalTests} tests passed
+                </div>
+                ${tests
+                    .map(
+                        (test) => `
+                    <div class="announcement-item">
+                        <h4>${test.name}</h4>
+                        <p><strong>Status:</strong> <span style="color: ${
+                            test.status === "PASS" ? "green" : "red"
+                        }">${test.status}</span></p>
+                        <p><strong>Message:</strong> ${test.message}</p>
+                    </div>
+                `
+                    )
+                    .join("")}
+            `;
+            }
+
+            // Load initial data
+            window.onload = function () {
+                loadAdminNews();
+                loadPublicNews();
+            };
+        </script>
+    </body>
+</html>

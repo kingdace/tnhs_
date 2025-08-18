@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Debug News - TNHS</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #e5e7eb;
+            }
+            .test-section {
+                margin-bottom: 40px;
+                padding: 20px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                background-color: #fafafa;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+                color: #374151;
+            }
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #d1d5db;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+            textarea {
+                height: 100px;
+                resize: vertical;
+            }
+            button {
+                background-color: #3b82f6;
+                color: white;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+            button:hover {
+                background-color: #2563eb;
+            }
+            .news-item {
+                background: white;
+                padding: 15px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border: 1px solid #e5e7eb;
+            }
+            .news-item h4 {
+                margin: 0 0 10px 0;
+                color: #1f2937;
+            }
+            .news-item p {
+                margin: 5px 0;
+                color: #6b7280;
+            }
+            .status {
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .status.success {
+                background-color: #d1fae5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+            .status.error {
+                background-color: #fee2e2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
+            .status.info {
+                background-color: #dbeafe;
+                color: #1e40af;
+                border: 1px solid #bfdbfe;
+            }
+            .debug-log {
+                background: #1f2937;
+                color: #f9fafb;
+                padding: 15px;
+                border-radius: 5px;
+                font-family: monospace;
+                font-size: 12px;
+                max-height: 300px;
+                overflow-y: auto;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🐛 Debug News System</h1>
+                <p>
+                    Test and debug the news creation and display functionality
+                </p>
+            </div>
+
+            <div class="test-section">
+                <h3>Create Test Announcement</h3>
+                <form id="createForm">
+                    <div class="form-group">
+                        <label for="title">Title:</label>
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            required
+                            value="TEST ANNOUNCEMENT - DEBUG"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Content:</label>
+                        <textarea id="content" name="content" required>
+This is a test announcement to debug the system. If you can see this on the homepage, the system is working!</textarea
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Type:</label>
+                        <select id="type" name="type" required>
+                            <option value="announcement">Announcement</option>
+                            <option value="news">News</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority:</label>
+                        <select id="priority" name="priority">
+                            <option value="urgent">Urgent</option>
+                            <option value="high">High</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Author:</label>
+                        <input
+                            type="text"
+                            id="author"
+                            name="author"
+                            value="Debug Admin"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="is_published"
+                                name="is_published"
+                                checked
+                            />
+                            Publish immediately
+                        </label>
+                    </div>
+                    <button type="submit">Create Test Announcement</button>
+                </form>
+                <div id="createStatus"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Admin Panel Data</h3>
+                <button onclick="loadAdminData()">🔄 Load Admin Data</button>
+                <div id="adminData"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Public Homepage Data</h3>
+                <button onclick="loadPublicData()">🔄 Load Public Data</button>
+                <div id="publicData"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Debug Log</h3>
+                <button onclick="clearLog()">Clear Log</button>
+                <div id="debugLog" class="debug-log"></div>
+            </div>
+        </div>
+
+        <script>
+            function log(message) {
+                const logDiv = document.getElementById("debugLog");
+                const timestamp = new Date().toLocaleTimeString();
+                logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+                logDiv.scrollTop = logDiv.scrollHeight;
+            }
+
+            function clearLog() {
+                document.getElementById("debugLog").innerHTML = "";
+            }
+
+            // Create Test Announcement
+            document
+                .getElementById("createForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const statusDiv = document.getElementById("createStatus");
+
+                    const formData = new FormData(e.target);
+                    const data = {
+                        title: formData.get("title"),
+                        content: formData.get("content"),
+                        type: formData.get("type"),
+                        priority: formData.get("priority"),
+                        author: formData.get("author"),
+                        is_published: formData.get("is_published") === "on",
+                        featured: false,
+                    };
+
+                    log(`Creating announcement: ${data.title}`);
+                    log(`Data being sent: ${JSON.stringify(data)}`);
+
+                    try {
+                        const response = await fetch("/api/admin/news", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify(data),
+                        });
+
+                        log(`Response status: ${response.status}`);
+
+                        const result = await response.json();
+                        log(`Response data: ${JSON.stringify(result)}`);
+
+                        if (response.ok) {
+                            statusDiv.innerHTML = `<div class="status success">✅ Announcement created successfully! ID: ${
+                                result.news?.id || "N/A"
+                            }</div>`;
+                            log(
+                                `✅ Announcement created with ID: ${result.news?.id}`
+                            );
+
+                            // Auto-refresh data
+                            setTimeout(() => {
+                                loadAdminData();
+                                loadPublicData();
+                            }, 1000);
+                        } else {
+                            statusDiv.innerHTML = `<div class="status error">❌ Error: ${
+                                result.message || "Unknown error"
+                            }</div>`;
+                            log(
+                                `❌ Error creating announcement: ${result.message}`
+                            );
+                        }
+                    } catch (error) {
+                        statusDiv.innerHTML = `<div class="status error">❌ Network error: ${error.message}</div>`;
+                        log(`❌ Network error: ${error.message}`);
+                    }
+                });
+
+            // Load admin data
+            async function loadAdminData() {
+                const dataDiv = document.getElementById("adminData");
+                dataDiv.innerHTML =
+                    '<div class="status info">Loading admin data...</div>';
+
+                try {
+                    log("Fetching admin data...");
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    log(`Admin data received: ${data.length} items`);
+                    log(`Admin data: ${JSON.stringify(data)}`);
+
+                    displayData(data, dataDiv, "Admin");
+                } catch (error) {
+                    dataDiv.innerHTML = `<div class="status error">❌ Error loading admin data: ${error.message}</div>`;
+                    log(`❌ Error loading admin data: ${error.message}`);
+                }
+            }
+
+            // Load public data
+            async function loadPublicData() {
+                const dataDiv = document.getElementById("publicData");
+                dataDiv.innerHTML =
+                    '<div class="status info">Loading public data...</div>';
+
+                try {
+                    log("Fetching public data...");
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    log(`Public data received: ${data.length} items`);
+                    log(`Public data: ${JSON.stringify(data)}`);
+
+                    displayData(data, dataDiv, "Public");
+                } catch (error) {
+                    dataDiv.innerHTML = `<div class="status error">❌ Error loading public data: ${error.message}</div>`;
+                    log(`❌ Error loading public data: ${error.message}`);
+                }
+            }
+
+            // Display data
+            function displayData(data, container, type) {
+                if (data.length === 0) {
+                    container.innerHTML = `<div class="status info">No ${type.toLowerCase()} data found.</div>`;
+                    return;
+                }
+
+                container.innerHTML = `
+                <div class="status success">${type} Data (${
+                    data.length
+                } items)</div>
+                ${data
+                    .map(
+                        (item) => `
+                    <div class="news-item">
+                        <h4>${item.title}</h4>
+                        <p><strong>ID:</strong> ${item.id}</p>
+                        <p><strong>Type:</strong> ${item.type}</p>
+                        <p><strong>Priority:</strong> ${
+                            item.priority || "Normal"
+                        }</p>
+                        <p><strong>Published:</strong> ${
+                            item.is_published ? "Yes" : "No"
+                        }</p>
+                        <p><strong>Author:</strong> ${item.author || "N/A"}</p>
+                        <p><strong>Created:</strong> ${new Date(
+                            item.created_at
+                        ).toLocaleString()}</p>
+                        <p><strong>Content:</strong> ${item.content.substring(
+                            0,
+                            100
+                        )}${item.content.length > 100 ? "..." : ""}</p>
+                    </div>
+                `
+                    )
+                    .join("")}
+            `;
+            }
+
+            // Load initial data
+            window.onload = function () {
+                log("Debug page loaded");
+                loadAdminData();
+                loadPublicData();
+            };
+        </script>
+    </body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Debug Add News - TNHS</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .debug-section {
+                background: #f8f9fa;
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 5px;
+                border-left: 4px solid #007bff;
+            }
+            button {
+                background-color: #007bff;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                margin: 5px;
+            }
+            button:hover {
+                background-color: #0056b3;
+            }
+            .status {
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .success {
+                background-color: #d4edda;
+                color: #155724;
+            }
+            .error {
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+            .info {
+                background-color: #d1ecf1;
+                color: #0c5460;
+            }
+            pre {
+                background: #f8f9fa;
+                padding: 10px;
+                border-radius: 5px;
+                overflow-x: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🐛 Debug Add News - TNHS</h1>
+            <p>
+                This page helps debug why announcements aren't appearing after
+                being added.
+            </p>
+
+            <div class="debug-section">
+                <h3>Step 1: Check Current News</h3>
+                <button onclick="checkCurrentNews()">Check Current News</button>
+                <div id="currentNews"></div>
+            </div>
+
+            <div class="debug-section">
+                <h3>Step 2: Add Test Announcement</h3>
+                <button onclick="addTestAnnouncement()">
+                    Add Test Announcement
+                </button>
+                <div id="addResult"></div>
+            </div>
+
+            <div class="debug-section">
+                <h3>Step 3: Check News After Adding</h3>
+                <button onclick="checkNewsAfterAdd()">
+                    Check News After Adding
+                </button>
+                <div id="afterAddNews"></div>
+            </div>
+
+            <div class="debug-section">
+                <h3>Step 4: Check Public News</h3>
+                <button onclick="checkPublicNews()">Check Public News</button>
+                <div id="publicNews"></div>
+            </div>
+
+            <div class="debug-section">
+                <h3>Console Logs</h3>
+                <div id="consoleLogs"></div>
+            </div>
+        </div>
+
+        <script>
+            function log(message, type = "info") {
+                const logsDiv = document.getElementById("consoleLogs");
+                const timestamp = new Date().toLocaleTimeString();
+                logsDiv.innerHTML += `<div class="status ${type}">[${timestamp}] ${message}</div>`;
+                console.log(`[${timestamp}] ${message}`);
+            }
+
+            async function checkCurrentNews() {
+                const div = document.getElementById("currentNews");
+                div.innerHTML =
+                    '<div class="status info">Checking current news...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    log(`Current news count: ${data.length}`);
+                    log(`Current news data: ${JSON.stringify(data, null, 2)}`);
+
+                    div.innerHTML = `
+                    <div class="status success">Found ${
+                        data.length
+                    } news items</div>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                } catch (error) {
+                    log(
+                        `Error checking current news: ${error.message}`,
+                        "error"
+                    );
+                    div.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+                }
+            }
+
+            async function addTestAnnouncement() {
+                const div = document.getElementById("addResult");
+                div.innerHTML =
+                    '<div class="status info">Adding test announcement...</div>';
+
+                const testData = {
+                    title: "DEBUG TEST ANNOUNCEMENT",
+                    content: "This is a debug test announcement",
+                    excerpt: "Debug test",
+                    type: "announcement",
+                    category: "general",
+                    priority: "normal",
+                    author: "Debug User",
+                    is_published: true,
+                    featured: false,
+                    expiry_date: null,
+                };
+
+                log(`Sending test data: ${JSON.stringify(testData, null, 2)}`);
+
+                try {
+                    const response = await fetch("/api/admin/news", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "test",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    log(`Response status: ${response.status}`);
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        log(
+                            `Success response: ${JSON.stringify(
+                                result,
+                                null,
+                                2
+                            )}`
+                        );
+
+                        div.innerHTML = `
+                        <div class="status success">✅ Announcement added successfully!</div>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    `;
+                    } else {
+                        const errorData = await response.json();
+                        log(
+                            `Error response: ${JSON.stringify(
+                                errorData,
+                                null,
+                                2
+                            )}`,
+                            "error"
+                        );
+
+                        div.innerHTML = `
+                        <div class="status error">❌ Failed to add announcement</div>
+                        <pre>${JSON.stringify(errorData, null, 2)}</pre>
+                    `;
+                    }
+                } catch (error) {
+                    log(`Network error: ${error.message}`, "error");
+                    div.innerHTML = `<div class="status error">Network error: ${error.message}</div>`;
+                }
+            }
+
+            async function checkNewsAfterAdd() {
+                const div = document.getElementById("afterAddNews");
+                div.innerHTML =
+                    '<div class="status info">Checking news after adding...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    log(`News count after adding: ${data.length}`);
+                    log(
+                        `News data after adding: ${JSON.stringify(
+                            data,
+                            null,
+                            2
+                        )}`
+                    );
+
+                    div.innerHTML = `
+                    <div class="status success">Found ${
+                        data.length
+                    } news items after adding</div>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                } catch (error) {
+                    log(
+                        `Error checking news after adding: ${error.message}`,
+                        "error"
+                    );
+                    div.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+                }
+            }
+
+            async function checkPublicNews() {
+                const div = document.getElementById("publicNews");
+                div.innerHTML =
+                    '<div class="status info">Checking public news...</div>';
+
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    log(`Public news count: ${data.length}`);
+                    log(`Public news data: ${JSON.stringify(data, null, 2)}`);
+
+                    div.innerHTML = `
+                    <div class="status success">Found ${
+                        data.length
+                    } public news items</div>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                } catch (error) {
+                    log(
+                        `Error checking public news: ${error.message}`,
+                        "error"
+                    );
+                    div.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+                }
+            }
+
+            // Auto-run initial check
+            window.onload = function () {
+                log("Debug page loaded");
+                checkCurrentNews();
+            };
+        </script>
+    </body>
+</html>

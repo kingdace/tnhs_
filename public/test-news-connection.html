@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TNHS News API Test</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .test-section {
+                margin: 20px 0;
+                padding: 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .success {
+                background-color: #d4edda;
+                border-color: #c3e6cb;
+                color: #155724;
+            }
+            .error {
+                background-color: #f8d7da;
+                border-color: #f5c6cb;
+                color: #721c24;
+            }
+            .loading {
+                background-color: #fff3cd;
+                border-color: #ffeaa7;
+                color: #856404;
+            }
+            button {
+                background-color: #007bff;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                margin: 5px;
+            }
+            button:hover {
+                background-color: #0056b3;
+            }
+            pre {
+                background-color: #f8f9fa;
+                padding: 10px;
+                border-radius: 5px;
+                overflow-x: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>TNHS News API Connection Test</h1>
+            <p>
+                This page tests the connection between the admin panel and the
+                website.
+            </p>
+
+            <div class="test-section">
+                <h3>Test 1: Fetch Public News</h3>
+                <button onclick="testPublicNews()">Test Public News API</button>
+                <div id="public-news-result"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Test 2: Create Test Announcement</h3>
+                <button onclick="createTestAnnouncement()">
+                    Create Test Announcement
+                </button>
+                <div id="create-result"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Test 3: Fetch Admin News</h3>
+                <button onclick="testAdminNews()">Test Admin News API</button>
+                <div id="admin-news-result"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>Test 4: Check Database Connection</h3>
+                <button onclick="testDatabase()">Test Database</button>
+                <div id="database-result"></div>
+            </div>
+        </div>
+
+        <script>
+            function showResult(elementId, message, type = "success") {
+                const element = document.getElementById(elementId);
+                element.className = `test-section ${type}`;
+                element.innerHTML = `<pre>${message}</pre>`;
+            }
+
+            function showLoading(elementId) {
+                const element = document.getElementById(elementId);
+                element.className = "test-section loading";
+                element.innerHTML = "<p>Loading...</p>";
+            }
+
+            async function testPublicNews() {
+                showLoading("public-news-result");
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+                    showResult(
+                        "public-news-result",
+                        `✅ Public News API Working!\nStatus: ${
+                            response.status
+                        }\nData: ${JSON.stringify(data, null, 2)}`,
+                        "success"
+                    );
+                } catch (error) {
+                    showResult(
+                        "public-news-result",
+                        `❌ Public News API Failed!\nError: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            async function createTestAnnouncement() {
+                showLoading("create-result");
+                try {
+                    const testData = {
+                        title:
+                            "Test Announcement - " +
+                            new Date().toLocaleString(),
+                        content:
+                            "This is a test announcement created to verify the admin panel connection.",
+                        excerpt: "Test announcement for API verification",
+                        type: "announcement",
+                        category: "general",
+                        priority: "normal",
+                        author: "Test Admin",
+                        is_published: true,
+                        featured: false,
+                    };
+
+                    const response = await fetch("/api/admin/news", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    const data = await response.json();
+                    showResult(
+                        "create-result",
+                        `✅ Test Announcement Created!\nStatus: ${
+                            response.status
+                        }\nResponse: ${JSON.stringify(data, null, 2)}`,
+                        "success"
+                    );
+                } catch (error) {
+                    showResult(
+                        "create-result",
+                        `❌ Create Announcement Failed!\nError: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            async function testAdminNews() {
+                showLoading("admin-news-result");
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+                    showResult(
+                        "admin-news-result",
+                        `✅ Admin News API Working!\nStatus: ${
+                            response.status
+                        }\nCount: ${data.length}\nData: ${JSON.stringify(
+                            data,
+                            null,
+                            2
+                        )}`,
+                        "success"
+                    );
+                } catch (error) {
+                    showResult(
+                        "admin-news-result",
+                        `❌ Admin News API Failed!\nError: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            async function testDatabase() {
+                showLoading("database-result");
+                try {
+                    const response = await fetch("/api/admin/stats");
+                    const data = await response.json();
+                    showResult(
+                        "database-result",
+                        `✅ Database Connection Working!\nStatus: ${
+                            response.status
+                        }\nStats: ${JSON.stringify(data, null, 2)}`,
+                        "success"
+                    );
+                } catch (error) {
+                    showResult(
+                        "database-result",
+                        `❌ Database Connection Failed!\nError: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            // Auto-run tests on page load
+            window.onload = function () {
+                setTimeout(() => testPublicNews(), 1000);
+                setTimeout(() => testDatabase(), 2000);
+            };
+        </script>
+    </body>
+</html>

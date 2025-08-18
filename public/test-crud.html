@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TNHS Admin Panel - CRUD Test</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background: #f5f5f5;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            .test-section {
+                margin: 20px 0;
+                padding: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                background: white;
+            }
+            .success {
+                background-color: #d4edda;
+                border-color: #c3e6cb;
+            }
+            .error {
+                background-color: #f8d7da;
+                border-color: #f5c6cb;
+            }
+            .info {
+                background-color: #d1ecf1;
+                border-color: #bee5eb;
+            }
+            button {
+                padding: 10px 20px;
+                margin: 5px;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background: #0056b3;
+            }
+            button.success {
+                background: #28a745;
+            }
+            button.danger {
+                background: #dc3545;
+            }
+            button.warning {
+                background: #ffc107;
+                color: #212529;
+            }
+            pre {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 4px;
+                overflow-x: auto;
+                max-height: 300px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .form-group {
+                margin: 10px 0;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+            }
+            .status {
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 4px;
+            }
+            .status.success {
+                background: #d4edda;
+                color: #155724;
+            }
+            .status.error {
+                background: #f8d7da;
+                color: #721c24;
+            }
+            .status.info {
+                background: #d1ecf1;
+                color: #0c5460;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🎯 TNHS Admin Panel - Complete CRUD Test</h1>
+            <p>
+                This page tests all Create, Read, Update, Delete operations for
+                the admin panel.
+            </p>
+
+            <!-- News Management -->
+            <div class="test-section">
+                <h2>📰 News Management</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Create News</h3>
+                        <form id="newsForm">
+                            <div class="form-group">
+                                <label>Title:</label>
+                                <input
+                                    type="text"
+                                    id="newsTitle"
+                                    value="Test News Article"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Content:</label>
+                                <textarea id="newsContent" rows="3" required>
+This is a test news article content.</textarea
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>Type:</label>
+                                <select id="newsType">
+                                    <option value="news">News</option>
+                                    <option value="announcement">
+                                        Announcement
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Category:</label>
+                                <select id="newsCategory">
+                                    <option value="general">General</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="sports">Sports</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="success">
+                                Create News
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3>News Actions</h3>
+                        <button onclick="loadNews()">📋 Load All News</button>
+                        <button onclick="testUpdateNews()" class="warning">
+                            ✏️ Test Update
+                        </button>
+                        <button onclick="testDeleteNews()" class="danger">
+                            🗑️ Test Delete
+                        </button>
+                        <div id="newsResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Management -->
+            <div class="test-section">
+                <h2>📅 Events Management</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Create Event</h3>
+                        <form id="eventForm">
+                            <div class="form-group">
+                                <label>Title:</label>
+                                <input
+                                    type="text"
+                                    id="eventTitle"
+                                    value="Test Event"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Description:</label>
+                                <textarea
+                                    id="eventDescription"
+                                    rows="3"
+                                    required
+                                >
+This is a test event description.</textarea
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>Start Date:</label>
+                                <input
+                                    type="datetime-local"
+                                    id="eventStartDate"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>End Date:</label>
+                                <input
+                                    type="datetime-local"
+                                    id="eventEndDate"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Location:</label>
+                                <input
+                                    type="text"
+                                    id="eventLocation"
+                                    value="School Auditorium"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Type:</label>
+                                <select id="eventType">
+                                    <option value="academic">Academic</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="cultural">Cultural</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="success">
+                                Create Event
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3>Event Actions</h3>
+                        <button onclick="loadEvents()">
+                            📋 Load All Events
+                        </button>
+                        <button onclick="testUpdateEvent()" class="warning">
+                            ✏️ Test Update
+                        </button>
+                        <button onclick="testDeleteEvent()" class="danger">
+                            🗑️ Test Delete
+                        </button>
+                        <div id="eventResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculty Management -->
+            <div class="test-section">
+                <h2>👥 Faculty Management</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Add Faculty Member</h3>
+                        <form id="facultyForm">
+                            <div class="form-group">
+                                <label>Name:</label>
+                                <input
+                                    type="text"
+                                    id="facultyName"
+                                    value="Test Teacher"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Position:</label>
+                                <input
+                                    type="text"
+                                    id="facultyPosition"
+                                    value="Mathematics Teacher"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Department:</label>
+                                <input
+                                    type="text"
+                                    id="facultyDepartment"
+                                    value="Mathematics"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input
+                                    type="email"
+                                    id="facultyEmail"
+                                    value="test.teacher@tnhs.edu.ph"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Phone:</label>
+                                <input
+                                    type="text"
+                                    id="facultyPhone"
+                                    value="(055) 123-4569"
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Type:</label>
+                                <select id="facultyType">
+                                    <option value="teacher">Teacher</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Bio:</label>
+                                <textarea id="facultyBio" rows="2">
+Test faculty member bio.</textarea
+                                >
+                            </div>
+                            <button type="submit" class="success">
+                                Add Faculty Member
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3>Faculty Actions</h3>
+                        <button onclick="loadFaculty()">
+                            📋 Load All Faculty
+                        </button>
+                        <button onclick="testUpdateFaculty()" class="warning">
+                            ✏️ Test Update
+                        </button>
+                        <button onclick="testDeleteFaculty()" class="danger">
+                            🗑️ Test Delete
+                        </button>
+                        <div id="facultyResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Management -->
+            <div class="test-section">
+                <h2>📸 Media Management</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Upload Media</h3>
+                        <form id="mediaForm">
+                            <div class="form-group">
+                                <label>Title:</label>
+                                <input
+                                    type="text"
+                                    id="mediaTitle"
+                                    value="Test Media"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label>Description:</label>
+                                <textarea id="mediaDescription" rows="2">
+Test media description.</textarea
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>Category:</label>
+                                <select id="mediaCategory">
+                                    <option value="events">Events</option>
+                                    <option value="activities">
+                                        Activities
+                                    </option>
+                                    <option value="facility">Facility</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>File (Mock):</label>
+                                <input
+                                    type="file"
+                                    id="mediaFile"
+                                    accept="image/*,video/*"
+                                />
+                            </div>
+                            <button type="submit" class="success">
+                                Upload Media
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3>Media Actions</h3>
+                        <button onclick="loadMedia()">📋 Load All Media</button>
+                        <button onclick="testUpdateMedia()" class="warning">
+                            ✏️ Test Update
+                        </button>
+                        <button onclick="testDeleteMedia()" class="danger">
+                            🗑️ Test Delete
+                        </button>
+                        <div id="mediaResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="test-section">
+                <h2>🔧 System Status</h2>
+                <button onclick="testAllAPIs()">🧪 Test All APIs</button>
+                <button onclick="clearResults()">🗑️ Clear Results</button>
+                <div id="systemStatus"></div>
+            </div>
+        </div>
+
+        <script>
+            // Set default dates for events
+            document.getElementById("eventStartDate").value = new Date(
+                Date.now() + 7 * 24 * 60 * 60 * 1000
+            )
+                .toISOString()
+                .slice(0, 16);
+            document.getElementById("eventEndDate").value = new Date(
+                Date.now() + 7 * 24 * 60 * 60 * 1000 + 2 * 60 * 60 * 1000
+            )
+                .toISOString()
+                .slice(0, 16);
+
+            // News Management
+            document
+                .getElementById("newsForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const resultDiv = document.getElementById("newsResult");
+                    resultDiv.innerHTML =
+                        '<div class="status info">Creating news...</div>';
+
+                    try {
+                        const response = await fetch("/api/admin/news", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify({
+                                title: document.getElementById("newsTitle")
+                                    .value,
+                                content:
+                                    document.getElementById("newsContent")
+                                        .value,
+                                type: document.getElementById("newsType").value,
+                                category:
+                                    document.getElementById("newsCategory")
+                                        .value,
+                                is_published: true,
+                            }),
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            resultDiv.innerHTML =
+                                '<div class="status success">✅ News created successfully!</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        } else {
+                            resultDiv.innerHTML =
+                                '<div class="status error">❌ Failed to create news</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        }
+                    } catch (error) {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Network error: ' +
+                            error.message +
+                            "</div>";
+                    }
+                });
+
+            async function loadNews() {
+                const resultDiv = document.getElementById("newsResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Loading news...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ News loaded successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to load news</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            // Events Management
+            document
+                .getElementById("eventForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const resultDiv = document.getElementById("eventResult");
+                    resultDiv.innerHTML =
+                        '<div class="status info">Creating event...</div>';
+
+                    try {
+                        const response = await fetch("/api/admin/events", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify({
+                                title: document.getElementById("eventTitle")
+                                    .value,
+                                description:
+                                    document.getElementById("eventDescription")
+                                        .value,
+                                start_date:
+                                    document.getElementById("eventStartDate")
+                                        .value,
+                                end_date:
+                                    document.getElementById("eventEndDate")
+                                        .value,
+                                location:
+                                    document.getElementById("eventLocation")
+                                        .value,
+                                type: document.getElementById("eventType")
+                                    .value,
+                                is_published: true,
+                            }),
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            resultDiv.innerHTML =
+                                '<div class="status success">✅ Event created successfully!</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        } else {
+                            resultDiv.innerHTML =
+                                '<div class="status error">❌ Failed to create event</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        }
+                    } catch (error) {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Network error: ' +
+                            error.message +
+                            "</div>";
+                    }
+                });
+
+            async function loadEvents() {
+                const resultDiv = document.getElementById("eventResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Loading events...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/events");
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ Events loaded successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to load events</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            // Faculty Management
+            document
+                .getElementById("facultyForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const resultDiv = document.getElementById("facultyResult");
+                    resultDiv.innerHTML =
+                        '<div class="status info">Adding faculty member...</div>';
+
+                    try {
+                        const response = await fetch("/api/admin/faculty", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: JSON.stringify({
+                                name: document.getElementById("facultyName")
+                                    .value,
+                                position:
+                                    document.getElementById("facultyPosition")
+                                        .value,
+                                department:
+                                    document.getElementById("facultyDepartment")
+                                        .value,
+                                email: document.getElementById("facultyEmail")
+                                    .value,
+                                phone: document.getElementById("facultyPhone")
+                                    .value,
+                                type: document.getElementById("facultyType")
+                                    .value,
+                                bio: document.getElementById("facultyBio")
+                                    .value,
+                                is_active: true,
+                            }),
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            resultDiv.innerHTML =
+                                '<div class="status success">✅ Faculty member added successfully!</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        } else {
+                            resultDiv.innerHTML =
+                                '<div class="status error">❌ Failed to add faculty member</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        }
+                    } catch (error) {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Network error: ' +
+                            error.message +
+                            "</div>";
+                    }
+                });
+
+            async function loadFaculty() {
+                const resultDiv = document.getElementById("facultyResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Loading faculty...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/faculty");
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ Faculty loaded successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to load faculty</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            // Media Management
+            document
+                .getElementById("mediaForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const resultDiv = document.getElementById("mediaResult");
+                    resultDiv.innerHTML =
+                        '<div class="status info">Uploading media...</div>';
+
+                    try {
+                        const formData = new FormData();
+                        formData.append(
+                            "title",
+                            document.getElementById("mediaTitle").value
+                        );
+                        formData.append(
+                            "description",
+                            document.getElementById("mediaDescription").value
+                        );
+                        formData.append(
+                            "category",
+                            document.getElementById("mediaCategory").value
+                        );
+                        formData.append("is_published", "true");
+
+                        const fileInput = document.getElementById("mediaFile");
+                        if (fileInput.files[0]) {
+                            formData.append("file", fileInput.files[0]);
+                        }
+
+                        const response = await fetch("/api/admin/media", {
+                            method: "POST",
+                            headers: {
+                                "X-CSRF-TOKEN":
+                                    document
+                                        .querySelector(
+                                            'meta[name="csrf-token"]'
+                                        )
+                                        ?.getAttribute("content") || "",
+                            },
+                            body: formData,
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            resultDiv.innerHTML =
+                                '<div class="status success">✅ Media uploaded successfully!</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        } else {
+                            resultDiv.innerHTML =
+                                '<div class="status error">❌ Failed to upload media</div><pre>' +
+                                JSON.stringify(data, null, 2) +
+                                "</pre>";
+                        }
+                    } catch (error) {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Network error: ' +
+                            error.message +
+                            "</div>";
+                    }
+                });
+
+            async function loadMedia() {
+                const resultDiv = document.getElementById("mediaResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Loading media...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/media");
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ Media loaded successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to load media</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            // Test functions
+            async function testUpdateNews() {
+                const resultDiv = document.getElementById("newsResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Testing news update...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news/1", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                        body: JSON.stringify({
+                            title: "Updated News Title",
+                            content: "This news has been updated successfully!",
+                            type: "news",
+                            category: "general",
+                            is_published: true,
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ News updated successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to update news</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            async function testDeleteNews() {
+                const resultDiv = document.getElementById("newsResult");
+                resultDiv.innerHTML =
+                    '<div class="status info">Testing news deletion...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news/1", {
+                        method: "DELETE",
+                        headers: {
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML =
+                            '<div class="status success">✅ News deleted successfully!</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.innerHTML =
+                            '<div class="status error">❌ Failed to delete news</div><pre>' +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML =
+                        '<div class="status error">❌ Network error: ' +
+                        error.message +
+                        "</div>";
+                }
+            }
+
+            async function testAllAPIs() {
+                const statusDiv = document.getElementById("systemStatus");
+                statusDiv.innerHTML =
+                    '<div class="status info">Testing all APIs...</div>';
+
+                const apis = [
+                    { name: "News API", url: "/api/admin/news" },
+                    { name: "Events API", url: "/api/admin/events" },
+                    { name: "Faculty API", url: "/api/admin/faculty" },
+                    { name: "Media API", url: "/api/admin/media" },
+                    { name: "Stats API", url: "/api/admin/stats" },
+                    { name: "Public News API", url: "/api/news" },
+                    { name: "Public Events API", url: "/api/events" },
+                ];
+
+                let results = "<h3>API Test Results:</h3>";
+
+                for (const api of apis) {
+                    try {
+                        const response = await fetch(api.url);
+                        if (response.ok) {
+                            results += `<div class="status success">✅ ${api.name}: Working</div>`;
+                        } else {
+                            results += `<div class="status error">❌ ${api.name}: Failed (${response.status})</div>`;
+                        }
+                    } catch (error) {
+                        results += `<div class="status error">❌ ${api.name}: Network Error</div>`;
+                    }
+                }
+
+                statusDiv.innerHTML = results;
+            }
+
+            function clearResults() {
+                document.getElementById("newsResult").innerHTML = "";
+                document.getElementById("eventResult").innerHTML = "";
+                document.getElementById("facultyResult").innerHTML = "";
+                document.getElementById("mediaResult").innerHTML = "";
+                document.getElementById("systemStatus").innerHTML = "";
+            }
+
+            // Auto-test on page load
+            window.addEventListener("load", () => {
+                setTimeout(testAllAPIs, 1000);
+            });
+        </script>
+    </body>
+</html>

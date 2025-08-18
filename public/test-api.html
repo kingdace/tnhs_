@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TNHS API Test</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .test-section {
+                margin: 20px 0;
+                padding: 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .success {
+                background-color: #d4edda;
+                border-color: #c3e6cb;
+            }
+            .error {
+                background-color: #f8d7da;
+                border-color: #f5c6cb;
+            }
+            button {
+                padding: 10px 20px;
+                margin: 5px;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 3px;
+                cursor: pointer;
+            }
+            button:hover {
+                background: #0056b3;
+            }
+            pre {
+                background: #f8f9fa;
+                padding: 10px;
+                border-radius: 3px;
+                overflow-x: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>TNHS API Test Page</h1>
+
+        <div class="test-section">
+            <h3>Test Login API</h3>
+            <button onclick="testLogin()">Test Login</button>
+            <div id="login-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test User API</h3>
+            <button onclick="testUser()">Test User</button>
+            <div id="user-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Stats API</h3>
+            <button onclick="testStats()">Test Stats</button>
+            <div id="stats-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Public News API</h3>
+            <button onclick="testPublicNews()">Test Public News</button>
+            <div id="news-result"></div>
+        </div>
+
+        <script>
+            async function testLogin() {
+                const resultDiv = document.getElementById("login-result");
+                resultDiv.innerHTML = "Testing...";
+
+                try {
+                    const response = await fetch("/api/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                        body: JSON.stringify({
+                            email: "admin@admin.com",
+                            password: "admin123",
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.className = "test-section success";
+                        resultDiv.innerHTML =
+                            "<h4>✅ Login Successful!</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.className = "test-section error";
+                        resultDiv.innerHTML =
+                            "<h4>❌ Login Failed</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.className = "test-section error";
+                    resultDiv.innerHTML =
+                        "<h4>❌ Network Error</h4><pre>" +
+                        error.message +
+                        "</pre>";
+                }
+            }
+
+            async function testUser() {
+                const resultDiv = document.getElementById("user-result");
+                resultDiv.innerHTML = "Testing...";
+
+                try {
+                    const response = await fetch("/api/admin/user", {
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.className = "test-section success";
+                        resultDiv.innerHTML =
+                            "<h4>✅ User API Working!</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.className = "test-section error";
+                        resultDiv.innerHTML =
+                            "<h4>❌ User API Failed</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.className = "test-section error";
+                    resultDiv.innerHTML =
+                        "<h4>❌ Network Error</h4><pre>" +
+                        error.message +
+                        "</pre>";
+                }
+            }
+
+            async function testStats() {
+                const resultDiv = document.getElementById("stats-result");
+                resultDiv.innerHTML = "Testing...";
+
+                try {
+                    const response = await fetch("/api/admin/stats", {
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector('meta[name="csrf-token"]')
+                                    ?.getAttribute("content") || "",
+                        },
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.className = "test-section success";
+                        resultDiv.innerHTML =
+                            "<h4>✅ Stats API Working!</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.className = "test-section error";
+                        resultDiv.innerHTML =
+                            "<h4>❌ Stats API Failed</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.className = "test-section error";
+                    resultDiv.innerHTML =
+                        "<h4>❌ Network Error</h4><pre>" +
+                        error.message +
+                        "</pre>";
+                }
+            }
+
+            async function testPublicNews() {
+                const resultDiv = document.getElementById("news-result");
+                resultDiv.innerHTML = "Testing...";
+
+                try {
+                    const response = await fetch("/api/news");
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        resultDiv.className = "test-section success";
+                        resultDiv.innerHTML =
+                            "<h4>✅ Public News API Working!</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    } else {
+                        resultDiv.className = "test-section error";
+                        resultDiv.innerHTML =
+                            "<h4>❌ Public News API Failed</h4><pre>" +
+                            JSON.stringify(data, null, 2) +
+                            "</pre>";
+                    }
+                } catch (error) {
+                    resultDiv.className = "test-section error";
+                    resultDiv.innerHTML =
+                        "<h4>❌ Network Error</h4><pre>" +
+                        error.message +
+                        "</pre>";
+                }
+            }
+        </script>
+    </body>
+</html>

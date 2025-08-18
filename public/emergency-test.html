@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EMERGENCY TEST - TNHS</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #ff6b6b;
+                color: white;
+            }
+            .container {
+                background: #c44569;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            }
+            button {
+                background-color: #feca57;
+                color: #2f3542;
+                padding: 15px 30px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                font-weight: bold;
+                margin: 10px;
+                width: 100%;
+            }
+            button:hover {
+                background-color: #ff9ff3;
+            }
+            .status {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 5px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+            .success {
+                background-color: #26de81;
+                color: #2f3542;
+            }
+            .error {
+                background-color: #fc5c65;
+                color: white;
+            }
+            .info {
+                background-color: #45aaf2;
+                color: white;
+            }
+            .news-item {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 5px;
+                border-left: 4px solid #feca57;
+            }
+            h1 {
+                text-align: center;
+                color: #feca57;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🚨 EMERGENCY TEST 🚨</h1>
+            <p>
+                <strong
+                    >This is a SUPER SIMPLE test to fix your announcement
+                    system!</strong
+                >
+            </p>
+
+            <button onclick="testCreateNews()">
+                🔥 CREATE TEST ANNOUNCEMENT
+            </button>
+            <button onclick="testGetNews()">📋 LOAD ALL NEWS</button>
+            <button onclick="testGetPublicNews()">🌐 LOAD PUBLIC NEWS</button>
+            <button onclick="clearStatus()">🧹 CLEAR</button>
+
+            <div id="status"></div>
+            <div id="newsList"></div>
+        </div>
+
+        <script>
+            function showStatus(message, type = "info") {
+                document.getElementById(
+                    "status"
+                ).innerHTML = `<div class="status ${type}">${message}</div>`;
+            }
+
+            function clearStatus() {
+                document.getElementById("status").innerHTML = "";
+                document.getElementById("newsList").innerHTML = "";
+            }
+
+            async function testCreateNews() {
+                showStatus("🔥 Creating test announcement...", "info");
+
+                const testData = {
+                    title: "EMERGENCY TEST ANNOUNCEMENT",
+                    content:
+                        "This is a test announcement created at " +
+                        new Date().toLocaleString(),
+                    type: "announcement",
+                    author: "Emergency Test",
+                };
+
+                try {
+                    const response = await fetch("/api/admin/news", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "test",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showStatus(
+                            `✅ SUCCESS! Created announcement with ID: ${
+                                result.news?.id || "N/A"
+                            }`,
+                            "success"
+                        );
+                        console.log("SUCCESS:", result);
+                    } else {
+                        showStatus(
+                            `❌ ERROR: ${result.message || "Unknown error"}`,
+                            "error"
+                        );
+                        console.error("ERROR:", result);
+                    }
+                } catch (error) {
+                    showStatus(`❌ NETWORK ERROR: ${error.message}`, "error");
+                    console.error("NETWORK ERROR:", error);
+                }
+            }
+
+            async function testGetNews() {
+                showStatus("📋 Loading all news from admin API...", "info");
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    if (Array.isArray(data)) {
+                        showStatus(
+                            `✅ Found ${data.length} news items in admin API`,
+                            "success"
+                        );
+                        displayNews(data, "Admin News List");
+                    } else {
+                        showStatus(
+                            `❌ Unexpected response format: ${JSON.stringify(
+                                data
+                            )}`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showStatus(
+                        `❌ Error loading admin news: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            async function testGetPublicNews() {
+                showStatus("🌐 Loading public news...", "info");
+
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    if (Array.isArray(data)) {
+                        showStatus(
+                            `✅ Found ${data.length} published news items`,
+                            "success"
+                        );
+                        displayNews(data, "Public News List");
+                    } else {
+                        showStatus(
+                            `❌ Unexpected response format: ${JSON.stringify(
+                                data
+                            )}`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showStatus(
+                        `❌ Error loading public news: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            function displayNews(newsArray, title) {
+                const newsListDiv = document.getElementById("newsList");
+
+                if (newsArray.length === 0) {
+                    newsListDiv.innerHTML = `<div class="news-item"><h3>${title}</h3><p>No news found.</p></div>`;
+                    return;
+                }
+
+                const newsHtml = newsArray
+                    .map(
+                        (item) => `
+                <div class="news-item">
+                    <h4>${item.title}</h4>
+                    <p><strong>ID:</strong> ${item.id}</p>
+                    <p><strong>Type:</strong> ${item.type}</p>
+                    <p><strong>Author:</strong> ${item.author || "N/A"}</p>
+                    <p><strong>Published:</strong> ${
+                        item.is_published ? "Yes" : "No"
+                    }</p>
+                    <p><strong>Created:</strong> ${new Date(
+                        item.created_at
+                    ).toLocaleString()}</p>
+                    <p><strong>Content:</strong> ${item.content.substring(
+                        0,
+                        100
+                    )}${item.content.length > 100 ? "..." : ""}</p>
+                </div>
+            `
+                    )
+                    .join("");
+
+                newsListDiv.innerHTML = `<div class="news-item"><h3>${title}</h3></div>${newsHtml}`;
+            }
+
+            // Auto-test on page load
+            window.onload = function () {
+                showStatus(
+                    "🚨 Emergency test page loaded. Click buttons to test!",
+                    "info"
+                );
+            };
+        </script>
+    </body>
+</html>

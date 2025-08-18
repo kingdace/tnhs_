@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>FINAL TEST - TNHS News System</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1000px;
+                margin: 0 auto;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+            .container {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 30px;
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+            .test-section {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 20px;
+                margin: 20px 0;
+                border-radius: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            button {
+                background: linear-gradient(45deg, #ff6b6b, #feca57);
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: bold;
+                margin: 5px;
+                transition: all 0.3s ease;
+            }
+            button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+            .status {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 8px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+            .success {
+                background: rgba(46, 213, 115, 0.8);
+                color: white;
+            }
+            .error {
+                background: rgba(255, 71, 87, 0.8);
+                color: white;
+            }
+            .info {
+                background: rgba(54, 123, 245, 0.8);
+                color: white;
+            }
+            .news-item {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 8px;
+                border-left: 4px solid #feca57;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 10px;
+                border: none;
+                border-radius: 5px;
+                font-size: 14px;
+                background: rgba(255, 255, 255, 0.9);
+            }
+            textarea {
+                height: 80px;
+            }
+            h1,
+            h2,
+            h3 {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            @media (max-width: 768px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🎯 FINAL TEST - TNHS News System</h1>
+            <p style="text-align: center; font-size: 18px">
+                <strong
+                    >This page tests ALL news functionality with the fixed
+                    backend!</strong
+                >
+            </p>
+
+            <div class="test-section">
+                <h2>🚀 Quick Test Buttons</h2>
+                <button onclick="addTestNews()">Add Test News</button>
+                <button onclick="addTestAnnouncement()">
+                    Add Test Announcement
+                </button>
+                <button onclick="loadAllNews()">Load All News</button>
+                <button onclick="loadPublicNews()">Load Public News</button>
+                <button onclick="clearStatus()">Clear Status</button>
+            </div>
+
+            <div class="grid">
+                <div class="test-section">
+                    <h3>📝 Add News Form</h3>
+                    <form id="newsForm">
+                        <div class="form-group">
+                            <label>Title:</label>
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                required
+                                value="Test News Title"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label>Content:</label>
+                            <textarea id="content" name="content" required>
+This is test content for the news item.</textarea
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label>Type:</label>
+                            <select id="type" name="type" required>
+                                <option value="news">News</option>
+                                <option value="announcement">
+                                    Announcement
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Author:</label>
+                            <input
+                                type="text"
+                                id="author"
+                                name="author"
+                                value="Test Admin"
+                            />
+                        </div>
+                        <button type="submit">Create News</button>
+                    </form>
+                </div>
+
+                <div class="test-section">
+                    <h3>📊 System Status</h3>
+                    <div id="status"></div>
+                    <div id="newsCount">Loading...</div>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h3>📋 News List</h3>
+                <div id="newsList"></div>
+            </div>
+        </div>
+
+        <script>
+            function showStatus(message, type = "info") {
+                document.getElementById(
+                    "status"
+                ).innerHTML = `<div class="status ${type}">${message}</div>`;
+            }
+
+            function updateNewsCount() {
+                fetch("/api/admin/news")
+                    .then((response) => response.json())
+                    .then((data) => {
+                        document.getElementById("newsCount").innerHTML = `
+                        <div class="status info">
+                            📊 Total News: ${data.length} | 
+                            📰 Published: ${
+                                data.filter((item) => item.is_published).length
+                            } | 
+                            ⭐ Featured: ${
+                                data.filter((item) => item.featured).length
+                            }
+                        </div>
+                    `;
+                    })
+                    .catch((error) => {
+                        document.getElementById(
+                            "newsCount"
+                        ).innerHTML = `<div class="status error">❌ Error loading count: ${error.message}</div>`;
+                    });
+            }
+
+            async function addTestNews() {
+                const testData = {
+                    title: "Test News - " + new Date().toLocaleString(),
+                    content:
+                        "This is a test news item created at " +
+                        new Date().toLocaleString(),
+                    type: "news",
+                    author: "Test Admin",
+                };
+                await createNews(testData);
+            }
+
+            async function addTestAnnouncement() {
+                const testData = {
+                    title: "Test Announcement - " + new Date().toLocaleString(),
+                    content:
+                        "This is a test announcement created at " +
+                        new Date().toLocaleString(),
+                    type: "announcement",
+                    author: "Test Admin",
+                };
+                await createNews(testData);
+            }
+
+            async function createNews(data) {
+                showStatus("Creating news...", "info");
+
+                try {
+                    const response = await fetch("/api/admin/news", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "test",
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showStatus(
+                            `✅ SUCCESS! Created: ${result.news.title} (ID: ${result.news.id})`,
+                            "success"
+                        );
+                        console.log("SUCCESS:", result);
+
+                        // Refresh everything
+                        setTimeout(() => {
+                            loadAllNews();
+                            updateNewsCount();
+                        }, 1000);
+                    } else {
+                        showStatus(
+                            `❌ ERROR: ${result.message || "Unknown error"}`,
+                            "error"
+                        );
+                        console.error("ERROR:", result);
+                    }
+                } catch (error) {
+                    showStatus(`❌ NETWORK ERROR: ${error.message}`, "error");
+                    console.error("NETWORK ERROR:", error);
+                }
+            }
+
+            async function loadAllNews() {
+                const newsListDiv = document.getElementById("newsList");
+                newsListDiv.innerHTML =
+                    '<div class="status info">Loading all news...</div>';
+
+                try {
+                    const response = await fetch("/api/admin/news");
+                    const data = await response.json();
+
+                    if (data.length === 0) {
+                        newsListDiv.innerHTML =
+                            '<div class="status info">No news found. Add some news!</div>';
+                        return;
+                    }
+
+                    newsListDiv.innerHTML = `
+                    <div class="status success">Found ${
+                        data.length
+                    } news items</div>
+                    ${data
+                        .map(
+                            (item) => `
+                        <div class="news-item">
+                            <h4>${item.title}</h4>
+                            <p><strong>ID:</strong> ${item.id}</p>
+                            <p><strong>Type:</strong> ${item.type}</p>
+                            <p><strong>Author:</strong> ${
+                                item.author || "N/A"
+                            }</p>
+                            <p><strong>Published:</strong> ${
+                                item.is_published ? "Yes" : "No"
+                            }</p>
+                            <p><strong>Featured:</strong> ${
+                                item.featured ? "Yes" : "No"
+                            }</p>
+                            <p><strong>Created:</strong> ${new Date(
+                                item.created_at
+                            ).toLocaleString()}</p>
+                            <p><strong>Content:</strong> ${item.content.substring(
+                                0,
+                                100
+                            )}${item.content.length > 100 ? "..." : ""}</p>
+                        </div>
+                    `
+                        )
+                        .join("")}
+                `;
+                } catch (error) {
+                    newsListDiv.innerHTML = `<div class="status error">❌ Error loading news: ${error.message}</div>`;
+                }
+            }
+
+            async function loadPublicNews() {
+                showStatus("Loading public news...", "info");
+
+                try {
+                    const response = await fetch("/api/news");
+                    const data = await response.json();
+
+                    if (Array.isArray(data)) {
+                        showStatus(
+                            `✅ Found ${data.length} published news items`,
+                            "success"
+                        );
+                        console.log("Public news:", data);
+                    } else {
+                        showStatus(
+                            `❌ Unexpected response format: ${JSON.stringify(
+                                data
+                            )}`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showStatus(
+                        `❌ Error loading public news: ${error.message}`,
+                        "error"
+                    );
+                }
+            }
+
+            function clearStatus() {
+                document.getElementById("status").innerHTML = "";
+                document.getElementById("newsList").innerHTML = "";
+            }
+
+            // Form submission
+            document
+                .getElementById("newsForm")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const data = {
+                        title: formData.get("title"),
+                        content: formData.get("content"),
+                        type: formData.get("type"),
+                        author: formData.get("author"),
+                    };
+                    await createNews(data);
+                });
+
+            // Load initial data
+            window.onload = function () {
+                showStatus(
+                    "🎯 Final test page loaded. All systems ready!",
+                    "info"
+                );
+                loadAllNews();
+                updateNewsCount();
+            };
+        </script>
+    </body>
+</html>

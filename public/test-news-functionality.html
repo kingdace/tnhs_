@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Test News Functionality</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+            }
+            .container {
+                background: white;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            h1 {
+                color: #333;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .test-section {
+                margin: 20px 0;
+                padding: 20px;
+                border: 2px solid #e0e0e0;
+                border-radius: 10px;
+                background: #f9f9f9;
+            }
+            .test-section h3 {
+                color: #555;
+                margin-top: 0;
+            }
+            button {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 8px;
+                cursor: pointer;
+                margin: 5px;
+                font-size: 14px;
+                transition: transform 0.2s;
+            }
+            button:hover {
+                transform: translateY(-2px);
+            }
+            .success {
+                background: #d4edda;
+                color: #155724;
+                padding: 10px;
+                border-radius: 5px;
+                margin: 10px 0;
+            }
+            .error {
+                background: #f8d7da;
+                color: #721c24;
+                padding: 10px;
+                border-radius: 5px;
+                margin: 10px 0;
+            }
+            .info {
+                background: #d1ecf1;
+                color: #0c5460;
+                padding: 10px;
+                border-radius: 5px;
+                margin: 10px 0;
+            }
+            pre {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 5px;
+                overflow-x: auto;
+                font-size: 12px;
+            }
+            .news-item {
+                background: white;
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 8px;
+                border-left: 4px solid #667eea;
+            }
+            .news-item h4 {
+                margin: 0 0 10px 0;
+                color: #333;
+            }
+            .news-item p {
+                margin: 5px 0;
+                color: #666;
+            }
+            .status-badge {
+                display: inline-block;
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+            .status-published {
+                background: #d4edda;
+                color: #155724;
+            }
+            .status-draft {
+                background: #f8d7da;
+                color: #721c24;
+            }
+            .featured-badge {
+                background: #fff3cd;
+                color: #856404;
+                padding: 2px 6px;
+                border-radius: 8px;
+                font-size: 10px;
+                margin-left: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🧪 News Management Functionality Test</h1>
+
+            <div class="info">
+                <strong>Instructions:</strong> Use this page to test the news
+                management functionality. Make sure your Laravel server is
+                running on http://127.0.0.1:8000
+            </div>
+
+            <div class="test-section">
+                <h3>📡 API Connection Test</h3>
+                <button onclick="testAPIConnection()">
+                    Test API Connection
+                </button>
+                <button onclick="clearResults()">Clear Results</button>
+                <div id="api-results"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>📰 Current News Items</h3>
+                <button onclick="fetchNews()">Fetch News</button>
+                <button onclick="clearLocalStorage()">
+                    Clear Local Storage
+                </button>
+                <div id="news-results"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>➕ Add Test News Item</h3>
+                <button onclick="addTestNews()">Add Test News</button>
+                <button onclick="addTestAnnouncement()">
+                    Add Test Announcement
+                </button>
+                <div id="add-results"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>🔧 Debug Information</h3>
+                <button onclick="showDebugInfo()">Show Debug Info</button>
+                <div id="debug-results"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>🎯 Next Steps</h3>
+                <div class="info">
+                    <ol>
+                        <li>
+                            Click "Test API Connection" to verify the backend is
+                            working
+                        </li>
+                        <li>Click "Fetch News" to see current news items</li>
+                        <li>Click "Add Test News" to create a new item</li>
+                        <li>Check the browser console for detailed logs</li>
+                        <li>Go to your admin panel to see the changes</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const API_BASE = "http://127.0.0.1:8000/api";
+
+            function showResult(containerId, message, type = "info") {
+                const container = document.getElementById(containerId);
+                const div = document.createElement("div");
+                div.className = type;
+                div.innerHTML = message;
+                container.appendChild(div);
+            }
+
+            function clearResults() {
+                document.getElementById("api-results").innerHTML = "";
+                document.getElementById("news-results").innerHTML = "";
+                document.getElementById("add-results").innerHTML = "";
+                document.getElementById("debug-results").innerHTML = "";
+            }
+
+            async function testAPIConnection() {
+                try {
+                    showResult(
+                        "api-results",
+                        "Testing API connection...",
+                        "info"
+                    );
+
+                    const response = await fetch(`${API_BASE}/admin/news`);
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        showResult(
+                            "api-results",
+                            `✅ API Connection Successful! Found ${data.length} news items.`,
+                            "success"
+                        );
+                        console.log("API Response:", data);
+                    } else {
+                        showResult(
+                            "api-results",
+                            `❌ API Error: ${response.status} ${response.statusText}`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showResult(
+                        "api-results",
+                        `❌ Connection Error: ${error.message}`,
+                        "error"
+                    );
+                    console.error("API Test Error:", error);
+                }
+            }
+
+            async function fetchNews() {
+                try {
+                    showResult(
+                        "news-results",
+                        "Fetching news items...",
+                        "info"
+                    );
+
+                    const response = await fetch(`${API_BASE}/admin/news`);
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        const container =
+                            document.getElementById("news-results");
+                        container.innerHTML = `<div class="success">✅ Found ${data.length} news items:</div>`;
+
+                        data.forEach((item) => {
+                            const newsDiv = document.createElement("div");
+                            newsDiv.className = "news-item";
+                            newsDiv.innerHTML = `
+                            <h4>${item.title} ${
+                                item.featured
+                                    ? '<span class="featured-badge">⭐ Featured</span>'
+                                    : ""
+                            }</h4>
+                            <p><strong>Type:</strong> ${
+                                item.type
+                            } | <strong>Category:</strong> ${item.category}</p>
+                            <p><strong>Author:</strong> ${item.author}</p>
+                            <p><strong>Status:</strong> <span class="status-badge ${
+                                item.is_published
+                                    ? "status-published"
+                                    : "status-draft"
+                            }">${
+                                item.is_published ? "Published" : "Draft"
+                            }</span></p>
+                            <p><strong>Created:</strong> ${new Date(
+                                item.created_at
+                            ).toLocaleDateString()}</p>
+                            <p><strong>Content:</strong> ${item.content.substring(
+                                0,
+                                100
+                            )}...</p>
+                        `;
+                            container.appendChild(newsDiv);
+                        });
+                    } else {
+                        showResult(
+                            "news-results",
+                            `❌ Error fetching news: ${response.status}`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showResult(
+                        "news-results",
+                        `❌ Error: ${error.message}`,
+                        "error"
+                    );
+                    console.error("Fetch News Error:", error);
+                }
+            }
+
+            async function addTestNews() {
+                try {
+                    showResult(
+                        "add-results",
+                        "Adding test news item...",
+                        "info"
+                    );
+
+                    const testData = {
+                        title:
+                            "Test News Item - " + new Date().toLocaleString(),
+                        content:
+                            "This is a test news item created to verify the functionality is working properly.",
+                        excerpt:
+                            "Test news item for functionality verification",
+                        type: "news",
+                        category: "general",
+                        priority: "normal",
+                        author: "Test User",
+                        is_published: true,
+                        featured: false,
+                        tags: "test, functionality",
+                    };
+
+                    const response = await fetch(`${API_BASE}/admin/news`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showResult(
+                            "add-results",
+                            `✅ Test news item created successfully! ID: ${
+                                result.news?.id || "N/A"
+                            }`,
+                            "success"
+                        );
+                        console.log("Add News Response:", result);
+                    } else {
+                        showResult(
+                            "add-results",
+                            `❌ Error creating news: ${
+                                result.message || response.statusText
+                            }`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showResult(
+                        "add-results",
+                        `❌ Error: ${error.message}`,
+                        "error"
+                    );
+                    console.error("Add News Error:", error);
+                }
+            }
+
+            async function addTestAnnouncement() {
+                try {
+                    showResult(
+                        "add-results",
+                        "Adding test announcement...",
+                        "info"
+                    );
+
+                    const testData = {
+                        title:
+                            "Test Announcement - " +
+                            new Date().toLocaleString(),
+                        content:
+                            "This is a test announcement created to verify the functionality is working properly.",
+                        excerpt:
+                            "Test announcement for functionality verification",
+                        type: "announcement",
+                        category: "urgent",
+                        priority: "high",
+                        author: "Test User",
+                        is_published: true,
+                        featured: true,
+                        tags: "test, announcement, urgent",
+                    };
+
+                    const response = await fetch(`${API_BASE}/admin/news`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(testData),
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showResult(
+                            "add-results",
+                            `✅ Test announcement created successfully! ID: ${
+                                result.news?.id || "N/A"
+                            }`,
+                            "success"
+                        );
+                        console.log("Add Announcement Response:", result);
+                    } else {
+                        showResult(
+                            "add-results",
+                            `❌ Error creating announcement: ${
+                                result.message || response.statusText
+                            }`,
+                            "error"
+                        );
+                    }
+                } catch (error) {
+                    showResult(
+                        "add-results",
+                        `❌ Error: ${error.message}`,
+                        "error"
+                    );
+                    console.error("Add Announcement Error:", error);
+                }
+            }
+
+            function clearLocalStorage() {
+                localStorage.removeItem("newsItems");
+                showResult("news-results", "🗑️ Local storage cleared!", "info");
+            }
+
+            function showDebugInfo() {
+                const debugInfo = {
+                    localStorage: {
+                        newsItems: localStorage.getItem("newsItems")
+                            ? "Present"
+                            : "Not found",
+                        newsDraft: localStorage.getItem("newsDraft")
+                            ? "Present"
+                            : "Not found",
+                    },
+                    userAgent: navigator.userAgent,
+                    timestamp: new Date().toISOString(),
+                    apiBase: API_BASE,
+                };
+
+                const container = document.getElementById("debug-results");
+                container.innerHTML = `
+                <div class="info">
+                    <strong>Debug Information:</strong>
+                    <pre>${JSON.stringify(debugInfo, null, 2)}</pre>
+                </div>
+            `;
+            }
+
+            // Auto-test on page load
+            window.addEventListener("load", () => {
+                showResult(
+                    "api-results",
+                    '🔄 Page loaded. Click "Test API Connection" to start testing.',
+                    "info"
+                );
+            });
+        </script>
+    </body>
+</html>
