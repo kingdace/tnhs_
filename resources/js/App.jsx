@@ -11,6 +11,7 @@ import Enrollment from "./pages/Enrollment";
 import Contact from "./pages/Contact";
 import NewsDetail from "./pages/NewsDetail";
 import EventDetail from "./pages/EventDetail";
+import FacultyDetail from "./pages/FacultyDetail";
 import AdminPanel from "./pages/AdminPanel";
 import AdminLogin from "./pages/AdminLogin";
 
@@ -52,6 +53,19 @@ function App() {
                             <Navbar />
                             <main className="flex-grow">
                                 <Faculty />
+                            </main>
+                            <Footer />
+                        </>
+                    }
+                />
+
+                <Route
+                    path="/faculty/:id"
+                    element={
+                        <>
+                            <Navbar />
+                            <main className="flex-grow">
+                                <FacultyDetail />
                             </main>
                             <Footer />
                         </>

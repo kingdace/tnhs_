@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState(null);
+    const [openSubDropdown, setOpenSubDropdown] = useState(null);
     const location = useLocation();
 
     // Close dropdown when clicking outside
@@ -59,23 +60,67 @@ const Navbar = () => {
             dropdownItems: [
                 {
                     path: "/faculty",
-                    label: "All Faculty",
+                    label: "Faculty Directory",
                 },
                 {
-                    path: "/faculty?department=math",
-                    label: "Mathematics",
+                    path: "/faculty?position=principal",
+                    label: "Principal",
+                    hasSubDropdown: true,
+                    subDropdownItems: [
+                        {
+                            path: "/faculty?position=principal&member=dayondon",
+                            label: "Dr. Manuel B. Dayondon",
+                        },
+                    ],
                 },
                 {
-                    path: "/faculty?department=science",
-                    label: "Science",
+                    path: "/faculty?position=assistant_principal",
+                    label: "Assistant Principal",
+                    hasSubDropdown: true,
+                    subDropdownItems: [
+                        {
+                            path: "/faculty?position=assistant_principal&member=gubaton",
+                            label: "Mrs. Mary Ann E. Gubaton",
+                        },
+                    ],
                 },
                 {
-                    path: "/faculty?department=english",
-                    label: "English",
+                    path: "/faculty?position=grade_level_teacher",
+                    label: "Grade Level Teachers",
+                    hasSubDropdown: true,
+                    subDropdownItems: [
+                        {
+                            path: "/faculty?position=grade_level_teacher&grade=7",
+                            label: "Grade 7 Teachers",
+                        },
+                        {
+                            path: "/faculty?position=grade_level_teacher&grade=8",
+                            label: "Grade 8 Teachers",
+                        },
+                        {
+                            path: "/faculty?position=grade_level_teacher&grade=9",
+                            label: "Grade 9 Teachers",
+                        },
+                        {
+                            path: "/faculty?position=grade_level_teacher&grade=10",
+                            label: "Grade 10 Teachers",
+                        },
+                    ],
                 },
                 {
-                    path: "/faculty?department=filipino",
-                    label: "Filipino",
+                    path: "/faculty?position=staff",
+                    label: "Staff",
+                    hasSubDropdown: true,
+                    subDropdownItems: [
+                        {
+                            path: "/faculty?position=staff&type=administrative",
+                            label: "Administrative Staff",
+                        },
+                        {
+                            path: "/faculty?position=staff&type=support",
+                            label: "Support Staff",
+                        },
+                    ],
                 },
             ],
         },
@@ -193,15 +238,15 @@ const Navbar = () => {
 
     return (
         <div>
-            {/* Professional Navigation Bar */}
-            <nav className="bg-white/95 backdrop-blur-md shadow-lg relative z-50 border-b border-gray-200">
+            {/* Beautiful Navigation Bar */}
+            <nav className="bg-[#1e3a8a] shadow-lg relative z-50">
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="flex items-center justify-between h-20">
                         {/* Mobile Menu Button - Left Side */}
                         <div className="md:hidden">
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
-                                className="text-gray-800 hover:text-blue-600 focus:outline-none p-3 rounded-lg hover:bg-gray-100 transition-all duration-300"
+                                className="text-white hover:text-[#f59e0b] focus:outline-none p-3 rounded-lg hover:bg-white/10 transition-all duration-300"
                                 aria-label="Toggle menu"
                             >
                                 <svg
@@ -221,19 +266,19 @@ const Navbar = () => {
                         </div>
 
                         {/* Mobile Logo and School Name - Center */}
-                        <div className="md:hidden flex items-center space-x-3 mx-auto">
+                        <div className="md:hidden flex items-center space-x-3 mx-auto mobile-nav-container">
                             <div className="relative">
                                 <img
                                     src="/images/LOGO.jpg"
                                     alt="TNHS Logo"
-                                    className="h-14 w-14 rounded-full border-3 border-blue-600 shadow-lg"
+                                    className="h-12 w-12 rounded-full border-3 border-white shadow-lg"
                                 />
                             </div>
                             <div>
-                                <div className="text-xl font-bold text-gray-900 tracking-wide">
+                                <div className="text-lg font-bold text-white tracking-wide mobile-logo-acronym">
                                     TNHS
                                 </div>
-                                <div className="text-xs font-medium text-blue-600 tracking-wide whitespace-nowrap">
+                                <div className="text-xs font-medium text-[#f59e0b] tracking-wide whitespace-nowrap mobile-logo-text">
                                     TAFT NATIONAL HIGH SCHOOL
                                 </div>
                             </div>
@@ -245,7 +290,7 @@ const Navbar = () => {
                                 <img
                                     src="/images/LOGO.jpg"
                                     alt="TNHS Logo"
-                                    className="h-16 w-16 rounded-full border-3 border-blue-600 shadow-lg"
+                                    className="h-16 w-16 rounded-full border-3 border-white shadow-lg"
                                 />
                             </div>
                             <div>
@@ -263,95 +308,193 @@ const Navbar = () => {
                             {navItems.map((item) => (
                                 <div key={item.path} className="relative">
                                     {item.hasDropdown ? (
-                                        // Dropdown Menu Item
+                                        // Dropdown Menu Item - Unified
                                         <div className="relative dropdown-container">
-                                            <div className="flex items-center">
-                                                {/* Main Link - Clickable */}
-                                                <Link
-                                                    to={item.path}
-                                                    className={`relative px-6 py-4 text-base font-semibold transition-all duration-300 group rounded-xl flex items-center ${
-                                                        isActive(item.path)
-                                                            ? "bg-white text-[#1e3a8a] shadow-lg"
-                                                            : "text-white hover:text-[#f59e0b] hover:bg-white/10"
-                                                    }`}
-                                                >
-                                                    <span className="flex items-center space-x-2 relative z-10">
-                                                        {item.label ===
-                                                        "About Us" ? (
-                                                            <div className="text-center">
-                                                                <div className="text-sm leading-tight">
-                                                                    About
-                                                                </div>
-                                                                <div className="text-sm leading-tight">
-                                                                    Us
-                                                                </div>
-                                                            </div>
-                                                        ) : (
-                                                            <span className="tracking-wide">
-                                                                {item.label}
-                                                            </span>
-                                                        )}
-                                                    </span>
-                                                </Link>
-
-                                                {/* Dropdown Arrow Button */}
-                                                <button
-                                                    onClick={() => {
-                                                        setOpenDropdown(
-                                                            openDropdown ===
-                                                                item.label
-                                                                ? null
-                                                                : item.label
-                                                        );
-                                                    }}
-                                                    className="px-2 py-4 text-white hover:text-[#f59e0b] transition-all duration-300"
-                                                >
-                                                    <svg
-                                                        className={`w-4 h-4 transition-transform duration-200 ${
-                                                            openDropdown ===
+                                            {/* Unified Menu Button with Arrow */}
+                                            <button
+                                                onClick={() => {
+                                                    setOpenDropdown(
+                                                        openDropdown ===
                                                             item.label
-                                                                ? "rotate-180"
-                                                                : ""
-                                                        }`}
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                    >
-                                                        <path
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            strokeWidth={2}
-                                                            d="M19 9l-7 7-7-7"
-                                                        />
-                                                    </svg>
-                                                </button>
-                                            </div>
+                                                            ? null
+                                                            : item.label
+                                                    );
+                                                }}
+                                                className={`relative px-6 py-4 text-base font-semibold transition-all duration-300 group rounded-xl flex items-center space-x-2 ${
+                                                    isActive(item.path)
+                                                        ? "bg-white text-[#1e3a8a] shadow-lg"
+                                                        : "text-white hover:text-[#f59e0b] hover:bg-white/10"
+                                                }`}
+                                            >
+                                                <span className="flex items-center space-x-2 relative z-10">
+                                                    {item.label ===
+                                                    "About Us" ? (
+                                                        <div className="text-center">
+                                                            <div className="text-sm leading-tight">
+                                                                About
+                                                            </div>
+                                                            <div className="text-sm leading-tight">
+                                                                Us
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <span className="tracking-wide">
+                                                            {item.label}
+                                                        </span>
+                                                    )}
+                                                </span>
+
+                                                {/* Integrated Arrow */}
+                                                <svg
+                                                    className={`w-4 h-4 transition-transform duration-200 ${
+                                                        openDropdown ===
+                                                        item.label
+                                                            ? "rotate-180"
+                                                            : ""
+                                                    }`}
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        strokeWidth={2}
+                                                        d="M19 9l-7 7-7-7"
+                                                    />
+                                                </svg>
+                                            </button>
 
                                             {/* Dropdown Menu */}
                                             {openDropdown === item.label && (
-                                                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 transform transition-all duration-200">
+                                                <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 z-50 transform transition-all duration-300 backdrop-blur-sm">
                                                     {item.dropdownItems.map(
-                                                        (dropdownItem) => (
-                                                            <Link
+                                                        (
+                                                            dropdownItem,
+                                                            index
+                                                        ) => (
+                                                            <div
                                                                 key={
                                                                     dropdownItem.path
                                                                 }
-                                                                to={
-                                                                    dropdownItem.path
-                                                                }
-                                                                className="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 group"
-                                                                onClick={() =>
-                                                                    setOpenDropdown(
-                                                                        null
-                                                                    )
-                                                                }
-                                                            >
-                                                                <span className="font-medium">
-                                                                    {
-                                                                        dropdownItem.label
+                                                                className="relative group mx-2"
+                                                                onMouseEnter={() => {
+                                                                    if (
+                                                                        dropdownItem.hasSubDropdown
+                                                                    ) {
+                                                                        setOpenSubDropdown(
+                                                                            dropdownItem.label
+                                                                        );
                                                                     }
-                                                                </span>
-                                                            </Link>
+                                                                }}
+                                                                onMouseLeave={() => {
+                                                                    if (
+                                                                        dropdownItem.hasSubDropdown
+                                                                    ) {
+                                                                        setOpenSubDropdown(
+                                                                            null
+                                                                        );
+                                                                    }
+                                                                }}
+                                                            >
+                                                                {dropdownItem.label ===
+                                                                "Faculty Directory" ? (
+                                                                    // Non-functional Faculty Directory item
+                                                                    <div className="flex items-center justify-between px-4 py-3.5 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold shadow-lg">
+                                                                        <div className="flex items-center space-x-3">
+                                                                            <div className="w-2 h-2 bg-white rounded-full opacity-80"></div>
+                                                                            <span className="font-medium text-white">
+                                                                                {
+                                                                                    dropdownItem.label
+                                                                                }
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                ) : (
+                                                                    // Functional dropdown items
+                                                                    <Link
+                                                                        to={
+                                                                            dropdownItem.path
+                                                                        }
+                                                                        className="flex items-center justify-between px-4 py-3.5 rounded-lg transition-all duration-300 group text-gray-700 hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 hover:text-blue-600 hover:shadow-md"
+                                                                        onClick={() => {
+                                                                            // Always close the main dropdown when clicking any functional item
+                                                                            setOpenDropdown(
+                                                                                null
+                                                                            );
+                                                                        }}
+                                                                    >
+                                                                        <div className="flex items-center space-x-3">
+                                                                            <span className="font-medium group-hover:text-blue-600">
+                                                                                {
+                                                                                    dropdownItem.label
+                                                                                }
+                                                                            </span>
+                                                                        </div>
+                                                                        {dropdownItem.hasSubDropdown && (
+                                                                            <svg
+                                                                                className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90 text-gray-400 group-hover:text-blue-500"
+                                                                                fill="none"
+                                                                                stroke="currentColor"
+                                                                                viewBox="0 0 24 24"
+                                                                            >
+                                                                                <path
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth={
+                                                                                        2
+                                                                                    }
+                                                                                    d="M9 5l7 7-7 7"
+                                                                                />
+                                                                            </svg>
+                                                                        )}
+                                                                    </Link>
+                                                                )}
+
+                                                                {/* Sub-dropdown Menu */}
+                                                                {dropdownItem.hasSubDropdown &&
+                                                                    openSubDropdown ===
+                                                                        dropdownItem.label && (
+                                                                        <div className="absolute left-full top-0 ml-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 z-50 backdrop-blur-sm">
+                                                                            <div className="px-4 py-2 mb-2 border-b border-gray-100">
+                                                                                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                                                                    {
+                                                                                        dropdownItem.label
+                                                                                    }
+                                                                                </span>
+                                                                            </div>
+                                                                            {dropdownItem.subDropdownItems.map(
+                                                                                (
+                                                                                    subItem
+                                                                                ) => (
+                                                                                    <Link
+                                                                                        key={
+                                                                                            subItem.path
+                                                                                        }
+                                                                                        to={
+                                                                                            subItem.path
+                                                                                        }
+                                                                                        className="flex items-center px-4 py-3 mx-2 rounded-lg text-gray-700 hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 hover:text-blue-600 hover:shadow-sm transition-all duration-300"
+                                                                                        onClick={() => {
+                                                                                            setOpenDropdown(
+                                                                                                null
+                                                                                            );
+                                                                                            setOpenSubDropdown(
+                                                                                                null
+                                                                                            );
+                                                                                        }}
+                                                                                    >
+                                                                                        <span className="font-medium text-sm">
+                                                                                            {
+                                                                                                subItem.label
+                                                                                            }
+                                                                                        </span>
+                                                                                    </Link>
+                                                                                )
+                                                                            )}
+                                                                        </div>
+                                                                    )}
+                                                            </div>
                                                         )
                                                     )}
                                                 </div>

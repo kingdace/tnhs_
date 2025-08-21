@@ -51,13 +51,67 @@ class AdminController extends Controller
     private static $mockFaculty = [
         [
             'id' => 1,
-            'name' => 'Dr. Maria Santos',
+            'name' => 'Dr. Manuel B. Dayondon',
             'position' => 'Principal',
             'department' => 'Administration',
             'email' => 'principal@tnhs.edu.ph',
             'phone' => '(055) 123-4567',
-            'photo' => null,
-            'bio' => 'Dr. Santos has been serving as Principal for 10 years.',
+            'image' => '/images/Principal.jpg',
+            'description' => 'A seasoned leader and true academic at heart, Dr. Manuel B. Dayondon now serves as the School Principal IV of Taft National High School—bringing with him decades of experience, wisdom, and a deep understanding of the school he once called home. Before assuming the principalship, he served as Assistant Principal of Taft NHS, and previously led several schools with excellence: San Jose National High School, Cabrera-Altres National High School, Anomar National High School, and Mat-i National High School. A former teacher of both Taft NHS and Surigao City National High School, he remains rooted in the classroom as a graduate school instructor at St. Paul University Surigao. Dr. Dayondon is not just an administrator—he is a mentor, scholar, and steady hand guiding the entire Taft NHS community forward.',
+            'office' => 'Principal\'s Office',
+            'yearsOfService' => 25,
+            'experience' => [
+                [
+                    'position' => 'School Principal IV',
+                    'institution' => 'Taft National High School',
+                    'duration' => '2020 - Present',
+                    'description' => 'Leading the entire school community with excellence and dedication.'
+                ],
+                [
+                    'position' => 'Assistant Principal',
+                    'institution' => 'Taft National High School',
+                    'duration' => '2015 - 2020',
+                    'description' => 'Supported school leadership and administration.'
+                ],
+                [
+                    'position' => 'School Principal',
+                    'institution' => 'San Jose National High School',
+                    'duration' => '2010 - 2015',
+                    'description' => 'Led multiple schools with distinction and excellence.'
+                ]
+            ],
+            'education' => [
+                [
+                    'degree' => 'Doctor of Education',
+                    'institution' => 'St. Paul University Surigao',
+                    'year' => '2010'
+                ],
+                [
+                    'degree' => 'Master of Arts in Education',
+                    'institution' => 'Surigao State College of Technology',
+                    'year' => '2005'
+                ],
+                [
+                    'degree' => 'Bachelor of Secondary Education',
+                    'institution' => 'Surigao State College of Technology',
+                    'year' => '1998'
+                ]
+            ],
+            'achievements' => [
+                [
+                    'title' => 'Outstanding School Principal Award',
+                    'organization' => 'Department of Education',
+                    'year' => '2023',
+                    'description' => 'Recognized for exceptional leadership and school improvement initiatives.'
+                ],
+                [
+                    'title' => 'Excellence in Educational Leadership',
+                    'organization' => 'Philippine Association of School Administrators',
+                    'year' => '2021',
+                    'description' => 'Awarded for innovative approaches to school management and student development.'
+                ]
+            ],
+            'specializations' => ['Educational Leadership', 'School Administration', 'Curriculum Development', 'Teacher Training'],
             'type' => 'admin',
             'is_active' => true,
             'sort_order' => 1,
@@ -66,16 +120,94 @@ class AdminController extends Controller
         ],
         [
             'id' => 2,
-            'name' => 'Mr. Juan Dela Cruz',
-            'position' => 'Mathematics Teacher',
-            'department' => 'Mathematics',
-            'email' => 'juan.delacruz@tnhs.edu.ph',
+            'name' => 'Mrs. Mary Ann E. Gubaton',
+            'position' => 'Assistant Principal',
+            'department' => 'Administration',
+            'email' => 'assistant.principal@tnhs.edu.ph',
             'phone' => '(055) 123-4568',
-            'photo' => null,
-            'bio' => 'Mr. Dela Cruz specializes in Algebra and Geometry.',
-            'type' => 'teacher',
+            'image' => '/images/Head Principal.jpg',
+            'description' => 'As the Assistant School Principal of Taft National High School, Mrs. Mary Ann E. Gubaton is known not only for her firm leadership but also for her motherly presence that brings comfort and calm to both students and teachers alike. Her nurturing approach to administration fosters a culture of support, discipline, and mutual respect within the school. Always approachable and understanding, Ma\'am Gubaton is the kind of leader who balances structure with heart—making her an indispensable figure in the day-to-day life of the Taft NHS community.',
+            'office' => 'Assistant Principal\'s Office',
+            'yearsOfService' => 18,
+            'experience' => [
+                [
+                    'position' => 'Assistant Principal',
+                    'institution' => 'Taft National High School',
+                    'duration' => '2018 - Present',
+                    'description' => 'Supporting school leadership with a nurturing and disciplined approach.'
+                ],
+                [
+                    'position' => 'Head Teacher',
+                    'institution' => 'Taft National High School',
+                    'duration' => '2012 - 2018',
+                    'description' => 'Led department initiatives and teacher development programs.'
+                ]
+            ],
+            'education' => [
+                [
+                    'degree' => 'Master of Arts in Educational Management',
+                    'institution' => 'St. Paul University Surigao',
+                    'year' => '2015'
+                ],
+                [
+                    'degree' => 'Bachelor of Secondary Education',
+                    'institution' => 'Surigao State College of Technology',
+                    'year' => '2005'
+                ]
+            ],
+            'achievements' => [
+                [
+                    'title' => 'Outstanding Assistant Principal',
+                    'organization' => 'Division of Surigao del Sur',
+                    'year' => '2022',
+                    'description' => 'Recognized for exceptional support to school leadership and student welfare.'
+                ]
+            ],
+            'specializations' => ['Student Discipline', 'Teacher Support', 'School Operations', 'Parent Relations'],
+            'type' => 'admin',
             'is_active' => true,
             'sort_order' => 2,
+            'created_at' => '2024-01-01T08:00:00.000000Z',
+            'updated_at' => '2024-01-01T08:00:00.000000Z'
+        ],
+        [
+            'id' => 3,
+            'name' => 'Ms. April Rose M. Arana',
+            'position' => 'Grade 7 Teacher',
+            'department' => 'English',
+            'email' => 'april.arana@tnhs.edu.ph',
+            'phone' => '(055) 123-4569',
+            'image' => null,
+            'description' => 'Ms. Arana is a dedicated English teacher specializing in Grade 7 curriculum. She brings creativity and enthusiasm to her classroom, making literature and language arts engaging for young learners.',
+            'office' => 'Faculty Room 101',
+            'yearsOfService' => 8,
+            'experience' => [
+                [
+                    'position' => 'Grade 7 English Teacher',
+                    'institution' => 'Taft National High School',
+                    'duration' => '2019 - Present',
+                    'description' => 'Teaching English language and literature to Grade 7 students.'
+                ]
+            ],
+            'education' => [
+                [
+                    'degree' => 'Bachelor of Secondary Education - English',
+                    'institution' => 'Surigao State College of Technology',
+                    'year' => '2015'
+                ]
+            ],
+            'achievements' => [
+                [
+                    'title' => 'Best Teacher Award',
+                    'organization' => 'Taft National High School',
+                    'year' => '2023',
+                    'description' => 'Recognized for outstanding teaching performance and student engagement.'
+                ]
+            ],
+            'specializations' => ['English Literature', 'Creative Writing', 'Reading Comprehension', 'Language Arts'],
+            'type' => 'teacher',
+            'is_active' => true,
+            'sort_order' => 3,
             'created_at' => '2024-01-01T08:00:00.000000Z',
             'updated_at' => '2024-01-01T08:00:00.000000Z'
         ]
